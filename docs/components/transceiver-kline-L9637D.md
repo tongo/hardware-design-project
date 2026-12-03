@@ -40,12 +40,14 @@ dai 3,3 V dell'ESP32. Le uscite RX/LO hanno il pull-up interno verso VCC, quindi
 - Riferimento: datasheet pag. 8 (Figure 4, ISO application circuit) e pag. 9.
 - VS (pin 7) ← VBAT dal datalogger, con 100 nF / 50 V vicino al pin.
 - VCC (pin 3) ← 3,3 V, con 100 nF vicino al pin.
-- K (pin 6) → presa moto, con pull-up verso VBAT: **2 × 1 kΩ 1206 in parallelo = 500 Ω** (al posto di 510 Ω: −2 %, ininfluente).
-  Motivo: con K tenuta bassa sempre (solo in caso di guasto del firmware) la resistenza dissipa 14,4²/500 = 0,41 W;
-  divisa su due 1206 da 0,25 W fa 0,21 W ciascuna. Entrambe Basic, quindi non servono parti Extended in più.
-  Il datasheet chiede un pull-up ≤ 5 kΩ (pag. 9).
-- TVS bidirezionale SMAJ18CA (C19077539, Preferred Extended) tra K e GND, sulla presa: protezione da ESD/transitori
-  (il chip regge solo ±2 kV HBM, pag. 4). Tensione di lavoro 18 V > 14,4 V, quindi non interferisce con il segnale.
+- K (pin 6) → presa moto, con pull-up verso VBAT: **D2 1N4148W + 4 × 2 kΩ 1206 in parallelo = 500 Ω** (al posto di 510 Ω: −2 %, ininfluente).
+  - Con K tenuta bassa sempre (solo in caso di guasto del firmware) il pull-up dissipa 0,36 W: 0,089 W per resistenza (36 %).
+    Tutte Basic. Sul prototipo se ne possono togliere 1–2 se la centralina avesse un suo pull-up forte.
+  - D2 impedisce che, a datalogger spento e moto accesa, la K-line alimenti la linea VBAT del datalogger.
+  - Il datasheet chiede un pull-up ≤ 5 kΩ (pag. 9).
+- TVS **unidirezionale** SMAJ18A (C19077538, Preferred Extended) tra K (catodo) e GND, vicino a J2: protezione da ESD/transitori
+  (il chip regge solo ±2 kV HBM, pag. 4). Tensione di lavoro 18 V > 14,4 V, quindi non interferisce con il segnale;
+  limita gli impulsi negativi a circa −1 V. Scelto al posto del bidirezionale SMAJ18CA dopo la revisione indipendente.
 - TX (pin 4) ← GPIO ESP32 (pull-up interno da 20 kΩ: se il GPIO è flottante all'avvio, K resta a riposo).
 - RX (pin 1) → GPIO ESP32.
 - LI (pin 8, ingresso L-line, non usato) collegato a VS: con LI alto il chip ha il minimo consumo (I_SOFF, pag. 5 e 9).

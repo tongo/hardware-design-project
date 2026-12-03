@@ -568,7 +568,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Device:D_TVS"
+		(symbol "Device:D"
 			(pin_numbers
 				(hide yes)
 			)
@@ -591,7 +591,7 @@
 					)
 				)
 			)
-			(property "Value" "D_TVS"
+			(property "Value" "D"
 				(at 0 -2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -623,7 +623,7 @@
 					)
 				)
 			)
-			(property "Description" "Bidirectional transient-voltage-suppression diode"
+			(property "Description" "Diode"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -634,7 +634,29 @@
 					)
 				)
 			)
-			(property "ki_keywords" "diode TVS thyrector"
+			(property "Sim.Device" "D"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Sim.Pins" "1=K 2=A"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -656,10 +678,10 @@
 					)
 				)
 			)
-			(symbol "D_TVS_0_1"
+			(symbol "D_0_1"
 				(polyline
 					(pts
-						(xy -2.54 1.27) (xy -2.54 -1.27) (xy 2.54 1.27) (xy 2.54 -1.27) (xy -2.54 1.27)
+						(xy -1.27 1.27) (xy -1.27 -1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -671,7 +693,7 @@
 				)
 				(polyline
 					(pts
-						(xy 0.508 1.27) (xy 0 1.27) (xy 0 -1.27) (xy -0.508 -1.27)
+						(xy 1.27 1.27) (xy 1.27 -1.27) (xy -1.27 0) (xy 1.27 1.27)
 					)
 					(stroke
 						(width 0.254)
@@ -694,11 +716,11 @@
 					)
 				)
 			)
-			(symbol "D_TVS_1_1"
+			(symbol "D_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 2.54)
-					(name "A1"
+					(name "K"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -716,7 +738,173 @@
 				(pin passive line
 					(at 3.81 0 180)
 					(length 2.54)
-					(name "A2"
+					(name "A"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
+		(symbol "Device:D_Zener"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "D"
+				(at 0 2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "D_Zener"
+				(at 0 -2.54 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Zener diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "diode"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "TO-???* *_Diode_* *SingleDiode* D_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "D_Zener_0_1"
+				(polyline
+					(pts
+						(xy -1.27 -1.27) (xy -1.27 1.27) (xy -0.762 1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 0) (xy -1.27 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 1.27 -1.27) (xy 1.27 1.27) (xy -1.27 0) (xy 1.27 -1.27)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "D_Zener_1_1"
+				(pin passive line
+					(at -3.81 0 0)
+					(length 2.54)
+					(name "K"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 3.81 0 180)
+					(length 2.54)
+					(name "A"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1274,9 +1462,9 @@
 			(embedded_fonts no)
 		)
 	)
-	(text "J1 verso il datalogger: 1=VBAT (dopo 1N5822 e P6KE18CA del datalogger), 2=GND, 3=+3V3, 4=KL_TX (da TX UART ESP32), 5=KL_RX (a RX UART ESP32)"
+	(text "R1..R4 (4 x 2k) = 500 ohm: pull-up K del tester (510 ohm ISO 9141). 0,09 W ciascuna con K sempre bassa. Sul prototipo se ne possono togliere 1-2 (667 / 1000 ohm)"
 		(exclude_from_sim no)
-		(at 101.6 149.86 0)
+		(at 101.6 160.02 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1285,9 +1473,9 @@
 		)
 		(uuid "332e9aa1-3267-5ec5-a16a-f4931de67755")
 	)
-	(text "Firmware: usare UART1/UART2 (non UART0). RX riceve l'eco di cio' che si trasmette"
+	(text "D2: impedisce che la K-line alimenti il datalogger spento (moto accesa) attraverso il pull-up"
 		(exclude_from_sim no)
-		(at 101.6 154.94 0)
+		(at 101.6 165.1 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1295,6 +1483,17 @@
 			(justify left bottom)
 		)
 		(uuid "376420e0-54c0-5ce8-bdb9-21660924b50d")
+	)
+	(text "D1: TVS unidirezionale, catodo su K, vicino a J2. KL_TX su GPIO senza funzioni di boot (no GPIO0/2/5/12/15)"
+		(exclude_from_sim no)
+		(at 101.6 170.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "39372ac1-97fd-5083-86df-2725070cdfe4")
 	)
 	(text "VCC 3,3 V ammesso: datasheet pag. 4 (VCC 3...7 V)"
 		(exclude_from_sim no)
@@ -1318,9 +1517,9 @@
 		)
 		(uuid "7ac35289-9faa-5b41-8fe3-c57829a443c2")
 	)
-	(text "D1: protezione ESD/transitori sulla K-line, vicino a J2"
+	(text "Firmware: usare UART1/UART2 (non UART0). RX riceve l'eco di cio' che si trasmette"
 		(exclude_from_sim no)
-		(at 101.6 144.78 0)
+		(at 101.6 154.94 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1329,9 +1528,9 @@
 		)
 		(uuid "92aa2b64-2f00-542c-b24b-2359638b2eb4")
 	)
-	(text "R1 // R2 = 500 ohm: pull-up K del tester (510 ohm ISO 9141). 2 x 1206 per dissipare 0,41 W a 14,4 V con K sempre bassa"
+	(text "J1 verso il datalogger: 1=VBAT (dopo 1N5822 e P6KE18CA del datalogger), 2=GND, 3=+3V3, 4=KL_TX (da TX UART ESP32), 5=KL_RX (a RX UART ESP32)"
 		(exclude_from_sim no)
-		(at 101.6 139.7 0)
+		(at 101.6 149.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -1377,6 +1576,16 @@
 	)
 	(wire
 		(pts
+			(xy 215.9 59.69) (xy 215.9 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "10bb6742-d960-553c-b6b0-ccef39da3335")
+	)
+	(wire
+		(pts
 			(xy 116.84 100.33) (xy 114.3 100.33)
 		)
 		(stroke
@@ -1384,6 +1593,36 @@
 			(type default)
 		)
 		(uuid "13762a5f-538a-54fc-b697-13eef9ac3f4e")
+	)
+	(wire
+		(pts
+			(xy 177.8 59.69) (xy 177.8 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14cd8907-db01-552f-a731-e31fb6b49955")
+	)
+	(wire
+		(pts
+			(xy 190.5 67.31) (xy 190.5 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19fa634f-6194-5aa9-8c35-e992a0cba2d8")
+	)
+	(wire
+		(pts
+			(xy 215.9 67.31) (xy 215.9 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "20228a3f-718c-5b02-8e95-2e2ec8133aa5")
 	)
 	(wire
 		(pts
@@ -1417,16 +1656,6 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 67.31) (xy 193.04 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3fa05698-07a2-5f28-8ddc-f93714a92b3d")
-	)
-	(wire
-		(pts
 			(xy 137.16 97.79) (xy 139.7 97.79)
 		)
 		(stroke
@@ -1444,6 +1673,36 @@
 			(type default)
 		)
 		(uuid "52accc93-baa8-573f-a3ab-ec46b4488dde")
+	)
+	(wire
+		(pts
+			(xy 190.5 59.69) (xy 190.5 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "53bda72c-0c5f-5fcc-8208-ba18903e174b")
+	)
+	(wire
+		(pts
+			(xy 203.2 59.69) (xy 203.2 57.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "576cda8b-9ca6-5da7-9447-5d2fd180fe89")
+	)
+	(wire
+		(pts
+			(xy 201.93 45.72) (xy 204.47 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "599b51c2-7bc2-5a42-850c-2466605f7c0a")
 	)
 	(wire
 		(pts
@@ -1477,16 +1736,6 @@
 	)
 	(wire
 		(pts
-			(xy 193.04 59.69) (xy 193.04 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7665ad3d-3301-5bb3-bb1d-fb7d33d89fa6")
-	)
-	(wire
-		(pts
 			(xy 116.84 97.79) (xy 114.3 97.79)
 		)
 		(stroke
@@ -1494,6 +1743,26 @@
 			(type default)
 		)
 		(uuid "7951f96a-9466-5521-b636-1e1c46ed88c2")
+	)
+	(wire
+		(pts
+			(xy 194.31 45.72) (xy 191.77 45.72)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "804971d8-82cf-52b9-a5c3-487c8cb3ac25")
+	)
+	(wire
+		(pts
+			(xy 177.8 67.31) (xy 177.8 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82da614b-24aa-55f5-984c-69ff6d4c9e63")
 	)
 	(wire
 		(pts
@@ -1567,6 +1836,16 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 67.31) (xy 203.2 69.85)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c321b974-67dd-597c-8cb3-901041d764cf")
+	)
+	(wire
+		(pts
 			(xy 25.4 25.4) (xy 25.4 27.94)
 		)
 		(stroke
@@ -1597,16 +1876,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 67.31) (xy 180.34 69.85)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d99bfe71-4d25-5862-8484-1dc838f9f4c6")
-	)
-	(wire
-		(pts
 			(xy 25.4 50.8) (xy 25.4 53.34)
 		)
 		(stroke
@@ -1614,16 +1883,6 @@
 			(type default)
 		)
 		(uuid "f8ba36c8-1fbd-5bea-83d9-ef8b213327a7")
-	)
-	(wire
-		(pts
-			(xy 180.34 59.69) (xy 180.34 57.15)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ffd96fd6-f1ae-543e-af03-debc2ad1b275")
 	)
 	(label "K"
 		(at 139.7 97.79 0)
@@ -1636,14 +1895,24 @@
 		(uuid "031a9de3-cd9e-5843-b8c2-1ede8201c0d5")
 	)
 	(label "VBAT"
-		(at 180.34 57.15 90)
+		(at 204.47 45.72 0)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify left bottom)
 		)
-		(uuid "15fb1e5a-8c56-57ed-a09a-3f7f309e4c0d")
+		(uuid "03bbb955-d37d-5f9f-ab0c-a417200fb367")
+	)
+	(label "VPU"
+		(at 191.77 45.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "12e6cfe5-6f45-5932-b6fe-8a570685433c")
 	)
 	(label "+3V3"
 		(at 25.4 40.64 270)
@@ -1665,15 +1934,15 @@
 		)
 		(uuid "2816d90f-f199-59a6-a074-3cce25978c8a")
 	)
-	(label "K"
-		(at 180.34 69.85 270)
+	(label "VPU"
+		(at 190.5 57.15 90)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify right bottom)
+			(justify left bottom)
 		)
-		(uuid "2f73f1fc-c4ec-5ceb-9757-108561170619")
+		(uuid "31e9e747-6386-54a9-83db-954428838236")
 	)
 	(label "KL_TX"
 		(at 114.3 100.33 180)
@@ -1684,6 +1953,16 @@
 			(justify right bottom)
 		)
 		(uuid "36b6781d-9c12-5ece-8890-0590cdac3685")
+	)
+	(label "K"
+		(at 190.5 69.85 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "371c31f7-d781-5c73-962e-f3094c61aa02")
 	)
 	(label "GND"
 		(at 203.2 95.25 90)
@@ -1705,15 +1984,15 @@
 		)
 		(uuid "42dd4fee-74d4-5951-8359-d476fb8a7833")
 	)
-	(label "VBAT"
-		(at 193.04 57.15 90)
+	(label "K"
+		(at 215.9 69.85 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
-			(justify left bottom)
+			(justify right bottom)
 		)
-		(uuid "48f35fcd-fc68-52df-9eee-a310fccd4f57")
+		(uuid "58b081ac-9016-51eb-a828-eebf0035cd15")
 	)
 	(label "GND"
 		(at 218.44 104.14 180)
@@ -1745,6 +2024,16 @@
 		)
 		(uuid "85574249-68d7-5e0a-ab5f-9db67fd98a1e")
 	)
+	(label "VPU"
+		(at 215.9 57.15 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8d8cada4-0afd-5016-b1b3-3e58fe80f0d6")
+	)
 	(label "VBAT"
 		(at 139.7 95.25 0)
 		(effects
@@ -1755,6 +2044,16 @@
 		)
 		(uuid "8e1a4d2c-ded9-5044-ab27-2bcb7f9ded27")
 	)
+	(label "VPU"
+		(at 203.2 57.15 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9390d2b5-ec57-5a55-bb88-367fe3d0a50f")
+	)
 	(label "+3V3"
 		(at 114.3 97.79 180)
 		(effects
@@ -1764,6 +2063,16 @@
 			(justify right bottom)
 		)
 		(uuid "94db6348-d85b-56ad-b002-e17e01ccc367")
+	)
+	(label "VPU"
+		(at 177.8 57.15 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "96f6ba6a-cd0b-583b-8115-3df7384986ce")
 	)
 	(label "GND"
 		(at 139.7 100.33 0)
@@ -1806,14 +2115,14 @@
 		(uuid "ab8f9367-ed42-5ea9-8f7b-c2cd36920d82")
 	)
 	(label "K"
-		(at 193.04 69.85 270)
+		(at 203.2 69.85 270)
 		(effects
 			(font
 				(size 1.27 1.27)
 			)
 			(justify right bottom)
 		)
-		(uuid "b9d24d8e-f690-5c8a-9d68-263e90e6e010")
+		(uuid "b3407f69-31b2-52c5-8796-68cd620c12ed")
 	)
 	(label "GND"
 		(at 63.5 99.06 0)
@@ -1894,6 +2203,16 @@
 			(justify left bottom)
 		)
 		(uuid "fd2c4990-f463-578c-a6fc-b4e4a3def34a")
+	)
+	(label "K"
+		(at 177.8 69.85 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "fd9becf4-45d5-53ef-bfc2-4dbfc8c6a276")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -2183,7 +2502,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 180.34 63.5 0)
+		(at 177.8 63.5 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2193,7 +2512,7 @@
 		(dnp no)
 		(uuid "3f87f934-03c0-54f6-ac5d-9bd8487f26a4")
 		(property "Reference" "R1"
-			(at 182.88 57.15 0)
+			(at 180.34 57.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2203,8 +2522,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k 1206"
-			(at 182.88 69.85 0)
+		(property "Value" "2k 1206"
+			(at 180.34 69.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2215,7 +2534,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 180.34 63.5 0)
+			(at 177.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2227,7 +2546,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 180.34 63.5 0)
+			(at 177.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2239,7 +2558,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 180.34 63.5 0)
+			(at 177.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2250,8 +2569,8 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C4410"
-			(at 180.34 63.5 0)
+		(property "LCSC" "C17944"
+			(at 177.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2262,8 +2581,8 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "1206W4F1001T5E"
-			(at 180.34 63.5 0)
+		(property "MPN" "1206W4F2001T5E"
+			(at 177.8 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2290,8 +2609,8 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 193.04 63.5 0)
+		(lib_id "Device:D")
+		(at 198.12 45.72 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2299,9 +2618,9 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "56132bcf-2f69-563f-8770-248581c0d9e9")
-		(property "Reference" "R2"
-			(at 195.58 57.15 0)
+		(uuid "50bc223a-8b21-583b-8b12-be2d82fe2e5f")
+		(property "Reference" "D2"
+			(at 200.66 43.18 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2311,8 +2630,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1k 1206"
-			(at 195.58 69.85 0)
+		(property "Value" "1N4148W"
+			(at 200.66 48.26 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2322,8 +2641,8 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
-			(at 193.04 63.5 0)
+		(property "Footprint" "Diode_SMD:D_SOD-123"
+			(at 198.12 45.72 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2335,7 +2654,127 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 63.5 0)
+			(at 198.12 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Diode"
+			(at 198.12 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C81598"
+			(at 198.12 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "1N4148W"
+			(at 198.12 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Manufacturer" "ST Semtech"
+			(at 198.12 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "ca4a5310-4166-5abe-b9d3-6a6630e8dd34")
+		)
+		(pin "2"
+			(uuid "c5da2aa1-3d4d-50e4-9fbe-28a9fed24fd4")
+		)
+		(instances
+			(project "kline_ducati749"
+				(path "/6de254c5-339e-5bc0-9408-bd709e100d5a"
+					(reference "D2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 190.5 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "56132bcf-2f69-563f-8770-248581c0d9e9")
+		(property "Reference" "R2"
+			(at 193.04 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k 1206"
+			(at 193.04 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 190.5 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 190.5 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2347,7 +2786,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 193.04 63.5 0)
+			(at 190.5 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2358,8 +2797,8 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C4410"
-			(at 193.04 63.5 0)
+		(property "LCSC" "C17944"
+			(at 190.5 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2370,8 +2809,8 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "1206W4F1001T5E"
-			(at 193.04 63.5 0)
+		(property "MPN" "1206W4F2001T5E"
+			(at 190.5 63.5 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2667,6 +3106,114 @@
 		)
 	)
 	(symbol
+		(lib_id "Device:R")
+		(at 203.2 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "9296beee-390c-5e68-9a4a-b534573c60ee")
+		(property "Reference" "R3"
+			(at 205.74 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k 1206"
+			(at 205.74 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 203.2 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 203.2 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 203.2 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C17944"
+			(at 203.2 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "1206W4F2001T5E"
+			(at 203.2 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "765a9a00-8cf2-5c16-b3ec-55aa907beeb2")
+		)
+		(pin "2"
+			(uuid "f527cc2f-d334-5fbf-a78c-7d95ef90a55b")
+		)
+		(instances
+			(project "kline_ducati749"
+				(path "/6de254c5-339e-5bc0-9408-bd709e100d5a"
+					(reference "R3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:C")
 		(at 96.52 63.5 0)
 		(unit 1)
@@ -2775,7 +3322,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:D_TVS")
+		(lib_id "Device:D_Zener")
 		(at 203.2 101.6 90)
 		(unit 1)
 		(body_style 1)
@@ -2796,7 +3343,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "SMAJ18CA"
+		(property "Value" "SMAJ18A"
 			(at 205.74 104.14 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2831,7 +3378,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "Bidirectional transient-voltage-suppression diode"
+		(property "Description" "TVS unidirezionale 400 W, Vrwm 18 V (catodo = pin 1 = banda)"
 			(at 203.2 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2843,7 +3390,7 @@
 				(justify left)
 			)
 		)
-		(property "LCSC" "C19077539"
+		(property "LCSC" "C19077538"
 			(at 203.2 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2855,7 +3402,7 @@
 				(justify left)
 			)
 		)
-		(property "MPN" "SMAJ18CA"
+		(property "MPN" "SMAJ18A"
 			(at 203.2 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -2889,6 +3436,114 @@
 			(project "kline_ducati749"
 				(path "/6de254c5-339e-5bc0-9408-bd709e100d5a"
 					(reference "D1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 215.9 63.5 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d5f21501-fc30-54a4-bbf4-a9a96d535e60")
+		(property "Reference" "R4"
+			(at 218.44 57.15 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "2k 1206"
+			(at 218.44 69.85 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_1206_3216Metric"
+			(at 215.9 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Datasheet" ""
+			(at 215.9 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 215.9 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "LCSC" "C17944"
+			(at 215.9 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "MPN" "1206W4F2001T5E"
+			(at 215.9 63.5 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "1"
+			(uuid "adbd221e-57a9-5224-8c33-70e5a0d07bef")
+		)
+		(pin "2"
+			(uuid "68ff2d04-d652-59a1-9351-b7b6e607dea5")
+		)
+		(instances
+			(project "kline_ducati749"
+				(path "/6de254c5-339e-5bc0-9408-bd709e100d5a"
+					(reference "R4")
 					(unit 1)
 				)
 			)
