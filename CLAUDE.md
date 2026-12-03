@@ -74,7 +74,7 @@ kicad-happy in `$KICAD_HAPPY_DIR`, Freerouting in `$FREEROUTING_JAR`.
 
 ## Progetto corrente
 
-**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** requisiti (in attesa di approvazione).
+**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** schema v0.1 completato (in attesa di approvazione). Report: `docs/reports/2026-12-03-schema-kline.md`.
 
 Interfaccia K-line (ISO 9141 / KWP2000) tra la presa diagnostica di una Ducati 749 e un datalogger basato su ESP32.
 
