@@ -1,0 +1,33 @@
+* K-line kline_ducati749: pull-up 500 ohm + TVS (C ~1.5 nF) + cavo + centralina
+* Modello semplificato: il driver L9637 e' un interruttore con RKON 30 ohm (max, pag. 5)
+* e limitazione di corrente 30 mA (IKSC min, caso peggiore). Il fronte controllato del chip non e' modellato.
+* Uso: ngspice -b sim/kline_ducati749/kline_bus.cir -o build/sim/kline_bus.log
+
+.param vbat=14.0 rpu=500 recu=5.1k cbus=1.7n
+VS vs 0 {vbat}
+* pull-up del tester (R1 // R2) e della centralina
+RPU vs k {rpu}
+RECU vs k {recu}
+* capacita' totale: TVS ~1.5 nF (grafico pag. 4) + cavo 1 m ~100 pF + ingresso ECU ~100 pF
+CK k 0 {cbus}
+* bit a 10400 baud = 96.15 us: TX basso per 1 bit dopo 20 us
+VTX tx 0 PULSE(0 1 20u 10n 10n 96.15u 400u)
+* driver: corrente = min(V(k)/30, 30 mA) quando TX = 1
+BDRV k 0 I = V(tx) * min(V(k)/30, 0.030)
+
+.tran 20n 300u
+.control
+run
+meas tran vlow   find v(k) at=100u
+meas tran tfall  trig v(k) val=11.2 fall=1 targ v(k) val=2.8 fall=1
+meas tran trise  trig v(k) val=2.8 rise=1 targ v(k) val=11.2 rise=1
+* soglie del ricevitore L9637 a VS = 14 V: 0.45*VS = 6.3 V, 0.55*VS = 7.7 V
+meas tran t_rx_low  when v(k)=6.3 fall=1
+meas tran t_rx_high when v(k)=7.7 rise=1
+let bitw = t_rx_high - t_rx_low
+print bitw
+alter recu = 1k
+run
+meas tran vlow_ecu1k find v(k) at=100u
+.endc
+.end

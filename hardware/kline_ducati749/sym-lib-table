@@ -1,0 +1,4 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "kline")(type "KiCad")(uri "${KIPRJMOD}/lib/kline.kicad_sym")(options "")(descr "Simboli importati da LCSC/EasyEDA"))
+)

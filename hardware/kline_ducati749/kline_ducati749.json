@@ -1,0 +1,58 @@
+{
+  "name": "kline_ducati749",
+  "title": "Interfaccia K-line Ducati 749 per datalogger ESP32",
+  "rev": "0.1",
+  "symbols": [
+    {"ref": "U1", "lib": "kline:E-L9637D013TR", "value": "L9637D",
+     "footprint": "kline:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+     "at": [127.0, 96.52], "rot": 0,
+     "fields": {"LCSC": "C153038", "MPN": "E-L9637D013TR", "Manufacturer": "STMicroelectronics",
+                "Datasheet": "docs/datasheets/ST_L9637_ds.pdf"},
+     "pins": {"1": "KL_RX", "2": "NC", "3": "+3V3", "4": "KL_TX", "5": "GND", "6": "K", "7": "VBAT", "8": "VBAT"}},
+
+    {"ref": "C1", "lib": "Device:C", "value": "100nF 50V", "footprint": "Capacitor_SMD:C_0603_1608Metric",
+     "at": [160.02, 63.5], "rot": 0,
+     "fields": {"LCSC": "C14663", "MPN": "CC0603KRX7R9BB104"},
+     "pins": {"1": "VBAT", "2": "GND"}},
+    {"ref": "C2", "lib": "Device:C", "value": "100nF 50V", "footprint": "Capacitor_SMD:C_0603_1608Metric",
+     "at": [96.52, 63.5], "rot": 0,
+     "fields": {"LCSC": "C14663", "MPN": "CC0603KRX7R9BB104"},
+     "pins": {"1": "+3V3", "2": "GND"}},
+
+    {"ref": "R1", "lib": "Device:R", "value": "1k 1206", "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "at": [180.34, 63.5], "rot": 0,
+     "fields": {"LCSC": "C4410", "MPN": "1206W4F1001T5E"},
+     "pins": {"1": "VBAT", "2": "K"}},
+    {"ref": "R2", "lib": "Device:R", "value": "1k 1206", "footprint": "Resistor_SMD:R_1206_3216Metric",
+     "at": [193.04, 63.5], "rot": 0,
+     "fields": {"LCSC": "C4410", "MPN": "1206W4F1001T5E"},
+     "pins": {"1": "VBAT", "2": "K"}},
+
+    {"ref": "D1", "lib": "Device:D_TVS", "value": "SMAJ18CA", "footprint": "Diode_SMD:D_SMA",
+     "at": [203.2, 101.6], "rot": 90,
+     "fields": {"LCSC": "C19077539", "MPN": "SMAJ18CA", "Manufacturer": "hongjiacheng",
+                "Datasheet": "docs/datasheets/HJC_SMAJ18CA_lcsc.pdf"},
+     "pins": {"1": "K", "2": "GND"}},
+
+    {"ref": "J1", "lib": "Connector_Generic:Conn_01x05", "value": "DATALOGGER",
+     "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+     "at": [55.88, 96.52], "rot": 180,
+     "fields": {"Note": "Header saldato a mano dall'utente (non montato da JLC)"},
+     "pins": {"1": "VBAT", "2": "GND", "3": "+3V3", "4": "KL_TX", "5": "KL_RX"}},
+    {"ref": "J2", "lib": "Connector_Generic:Conn_01x02", "value": "MOTO K-LINE",
+     "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+     "at": [226.06, 101.6], "rot": 0,
+     "fields": {"Note": "Header saldato a mano dall'utente (non montato da JLC)"},
+     "pins": {"1": "K", "2": "GND"}}
+  ],
+  "power_flags": ["VBAT", "+3V3", "GND"],
+  "notes": [
+    {"text": "Circuito da datasheet ST L9637 rev 8, pag. 8 (Figure 4) e pag. 9", "at": [101.6, 124.46]},
+    {"text": "VCC 3,3 V ammesso: datasheet pag. 4 (VCC 3...7 V)", "at": [101.6, 129.54]},
+    {"text": "LI (pin 8, L-line non usata) a VBAT: consumo minimo (pag. 5, 9). LO (pin 2) non collegato", "at": [101.6, 134.62]},
+    {"text": "R1 // R2 = 500 ohm: pull-up K del tester (510 ohm ISO 9141). 2 x 1206 per dissipare 0,41 W a 14,4 V con K sempre bassa", "at": [101.6, 139.7]},
+    {"text": "D1: protezione ESD/transitori sulla K-line, vicino a J2", "at": [101.6, 144.78]},
+    {"text": "J1 verso il datalogger: 1=VBAT (dopo 1N5822 e P6KE18CA del datalogger), 2=GND, 3=+3V3, 4=KL_TX (da TX UART ESP32), 5=KL_RX (a RX UART ESP32)", "at": [101.6, 149.86]},
+    {"text": "Firmware: usare UART1/UART2 (non UART0). RX riceve l'eco di cio' che si trasmette", "at": [101.6, 154.94]}
+  ]
+}
