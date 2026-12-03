@@ -9,7 +9,7 @@
 | Assemblabile in Economic | sì (SMT) |
 | Stock JLC (2026-11-21) | 2646 |
 | Prezzo unitario (2026-11-21) | 1,73 USD (1+), 1,47 USD (10+) |
-| Stato ciclo di vita (fonte, data) | **DA VERIFICARE**: la pagina st.com/en/automotive-analog-and-power/l9637.html non risponde alle richieste automatiche (2026-12-03). Controllo dell'utente dal browser. |
+| Stato ciclo di vita (fonte, data) | **Active** – https://www.st.com/en/automotive-analog-and-power/l9637.html, verificato dall'utente dal browser il 2026-12-03 |
 | Datasheet | `docs/datasheets/ST_L9637_ds.pdf`, rev 8, settembre 2013 |
 | Footprint KiCad | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm |
 
@@ -26,7 +26,7 @@
 
 | Candidato | Stato | Categoria JLC | Prezzo | Pro | Contro |
 |---|---|---|---|---|---|
-| ST L9637D (C153038) | da verificare | Extended | 1,47 USD | Richiesto dall'utente, nato per ISO 9141, VCC fino a 3 V | Extended (+3 USD di montaggio a ordine) |
+| ST L9637D (C153038) | Active | Extended | 1,47 USD | Richiesto dall'utente, nato per ISO 9141, VCC fino a 3 V | Extended (+3 USD di montaggio a ordine) |
 
 Il componente è stato scelto dall'utente; non sono stati cercati altri candidati.
 
@@ -62,4 +62,4 @@ dai 3,3 V dell'ESP32. Le uscite RX/LO hanno il pull-up interno verso VCC, quindi
 - [x] Pin non usati (LI, LO) gestiti come sopra.
 - [ ] Footprint confrontato con il land pattern (fase PCB)
 - [x] Codice d'ordine E-L9637D013TR = SO-8, bobina, ECOPACK, coerente con C153038 (pag. 1)
-- [ ] Ciclo di vita Active su st.com
+- [x] Ciclo di vita Active su st.com (verificato dall'utente, 2026-12-03)
