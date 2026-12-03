@@ -1,0 +1,729 @@
+                                                                                                     L9637
+
+                                       Monolithic bus driver with ISO 9141 interface
+
+Features
+■   Operating power supply voltage range
+    4.5 V  VS  36 V (40 V for transients)
+■   Reverse supply (battery) protected down to
+    VS  -24 V
+■   Standby mode with very low current                                               SO8
+    consumption ISSB 1 mA @ VCC 0.5 V
+■   Low quiescent current in off condition
+    ISOFF = 120 µA
+■   TTL compatible TX input                                   ■   High input impedance for open VS or GND
+                                                                  connection
+■   Bidirectional K-I/O pin with supply voltage
+    dependent input threshold                                 ■   Defined output ON status of LO or RX for open
+                                                                  LI or K inputs
+■   Overtemperature shut down function Selective
+    to K-I/O pin                                              ■   Defined K output OFF for TX input open
+■   Wide input and output voltage range                       ■   Integrated pull up resistors for TX, RX and LO
+    -24 V  VK  VS                                           ■   EMI robustness optimized
+■   K output current limitation, typ. IK = 60 mA
+■   Defined OFF output status in undervoltage                 Description
+    condition and VS or GND interruption
+                                                              The L9637 is a monolithic integrated circuit
+■   Controlled output slope for low EMI                       containing standard ISO 9141 compatible
+                                                              interface functions.
+
+Table 1.      Device summary
+             Order code                               Package                              Packing
+
+               L9637D                                   SO8                                  Tube
+            L9637D013TR                                 SO8                              Tape and reel
+             E-L9637D(1)                                SO8                                  Tube
+                           (1)
+           E-L9637D013TR                                SO8                              Tape and reel
+1. Device in ECOPACK® package (see Section 4: Package information on page 13).
+
+
+
+
+September 2013                                   Doc ID 1765 Rev 8                                            1/15
+                                                                                                         www.st.com   15
+Contents                                                                                                                L9637
+
+
+Contents
+
+1          Block diagram and pin description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+           1.1      Block diagram . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+           1.2      Pin description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 3
+
+2          Electrical specification . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+           2.1      Absolute maximum ratings . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+           2.2      Thermal data . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+           2.3      Electrical characteristics . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 4
+
+3          Functional description . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 9
+
+4          Package information . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 13
+
+5          Revision history . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 14
+
+
+
+
+2/15                                             Doc ID 1765 Rev 8
+L9637                                                           Block diagram and pin description
+
+
+1       Block diagram and pin description
+
+1.1     Block diagram
+        Figure 1.    Block diagram
+
+
+                                                                                        VCC
+                    VS                                              RTX    RL O   RRX
+
+
+
+
+                     K
+                                                                -                       TX
+                                        IK
+                                             OFF
+                                                                +
+                                                                          1,75V
+
+
+                                                                                        RX
+                                                        -
+                                                        +
+
+                     LI                                                                 LO
+                                                        -
+                                         IL I
+                                                        +
+
+                                                                                        GND
+
+
+
+
+1.2     Pin description
+        Figure 2.    Pin connection (top view)
+
+                                       RX          1        8         LI
+                                       LO          2        7         VS
+                                     VCC           3        6         K
+                                       TX          4        5         GND
+
+
+
+        Table 2.     Pin description
+          N.          Name                                      Function
+
+           1              RX    Output for K as input
+           2              LO    Output L comparator
+           3              VCC   Stabilized voltage supply
+           4              TX    Input for K as output
+           5              GND   Common GND
+           6               K    Bidirectional I/O
+           7              VS    Supply voltage
+           8              LI    Input L comparator
+
+
+
+                                       Doc ID 1765 Rev 8                                      3/15
+Electrical specification                                                                                    L9637
+
+
+2                Electrical specification
+
+2.1              Absolute maximum ratings
+                 Table 3.       Absolute maximum ratings (No damage or latch)
+                   Symbol                                Parameter                        Value             Unit
+
+                                  Supply voltage ISO transients                         -24 to +36
+                      VS                                                                                     V
+                                  t = 400 ms                                            -24 to +40
+                     VCC          Stabilized voltage                                    -0.3 to +7           V
+                    VS/dt        Supply voltage transient                              -10 to +10          V/µs
+                     VLI, K                                                              -24 to VS           V
+                                  Pin voltage
+                  VLO, RX, TX                                                           -24 to VCC           V
+
+Note:            Max. ESD voltages are ±2kV with human body model C = 100pF, R = 1.5k corresponds to
+                 maximum energy dissipation 0.2mJ according to MIL883C.
+
+
+2.2              Thermal data
+Table 4.         Thermal data
+    Symbol                                      Parameter                       Min.    Typ.      Max.      Unit
+
+       TJSDon      Temperature K shutdown switch on threshold                   160       -       200        °C
+       TJSDoff     Temperature K shutdown switch off threshold                  150       -       200        °C
+    Rth j-amb      Thermal steady state junction to ambient resistance          130      155      180       °C/W
+
+
+
+2.3              Electrical characteristics
+                 The electrical characteristics are valid within the below defined operating conditions, unless
+                 otherwise specified. The function is guaranteed by design until TJSDon temperature
+                 shutdown switch-on-threshold.
+
+Table 5.         Electrical characteristics
+    Symbol                  Parameter                        Test condition     Min.     Typ.        Max.   Unit
+
+       VS        Supply voltage                   -                              4.5          -       36     V
+                                                             (1)
+       VCC       Stabilized voltage               see note                        3       5           7      V
+        Tj       Junction temperature             -                              -40          -      150     °C
+                                                  VCC  5.5 V; VLI,VTX = 0 V      -       1.4        2.3     mA
+       ICC       Supply VCC current               VK  VKhigh; VLI  VLIhigh
+                                                                                 -5       <1          5      µA
+                                                  VTX = VCC @ VCC  5.5 V
+
+
+
+
+4/15                                                   Doc ID 1765 Rev 8
+L9637                                                                                Electrical specification
+
+
+Table 5.    Electrical characteristics (continued)
+  Symbol             Parameter                      Test condition           Min.       Typ.    Max.    Unit
+
+   ISON                                    VS  16 V; VLI, VTX = 0 V          -         1.2      3      mA
+                                           VK  VKhigh; VLI  VLIhigh
+   ISOFF    Supply VS current                                                 -         120     220     µA
+                                           VTX  VTXhigh @ VS  12 V
+    ISSB                                   VCC  0.5 V @ VS  12 V            -         <1        -     µA
+                                           RX output status LOW
+                                                                             -24         -     0.45VS    V
+                                           4.5 V  VS  18 V
+   VKlow    Input voltage low state
+                                           RX output status LOW
+                                                                             -24         -       8       V
+                                           18 V < VS
+                                           RX output status HIGH
+                                                                            0.55VS       -       VS      V
+                                           4.5 V  VS  18 V
+   VKhigh   Input voltage high state
+                                           RX output status HIGH
+                                                                             12          -       VS      V
+                                           18 V < VS
+                                                                                       0.025
+   VKhys    Input threshold hysteresis     VKhigh - VKlow                     -                  0.8     V
+                                                                                        VS
+                                           @ VTX  VTXhigh
+    IKoff   Input current                  VK  VS; VS, VCC  0 or            -5         4       25     µA
+                                                    VS, VCC = open
+                                           @ VS  6.5 V
+   RKON     Output ON impedance            VTX  VTXlow                       -         10       30      
+                                           IK  7 mA (2)
+   IKSC     Short circuit current                                            30         60      100     mA
+  VTXlow    Input voltage LOW state                                          -24         -       1       V
+  VTXhigh   Input voltage HIGH state                                         2.5         -      VCC      V
+  RRXON                                    VK  VKlow; VLI  VLIlow
+            Output ON impedance                                               -                          
+  RLOON                                    VS  6.5 V IRX, LO  1 mA                    40       90
+   IRXSC
+            Output short circuit current                                      9         20       35     mA
+   ILOSC
+
+   VRXH                                    10M  RLRX
+            Output voltage HIGH state                                       VCC-       VCC-     VCC-     V
+   VLOH                                    10M  RLLO
+                                                                            0.25        0.1
+                                           Output status = (HIGH)
+   RLO
+            Output pull-up resistance      -0.15 V  VLO  VCC + 0.15 V       5         10       20     k
+   RRX
+                                           -0.15 V  VRX  VCC + 0.15 V
+    RTX     Input pull up resistance       -0.15 V  VTX  VCC + 0.15 V      10         20       40     k
+                                           LO output status LOW
+   VLIlow   Input voltage LOW state        4.5 V  VS  18 V                 -24         -     0.45VS    V
+                                           LO output status LOW 18 V < VS    -24                  8
+
+
+
+
+                                             Doc ID 1765 Rev 8                                           5/15
+Electrical specification                                                                                                   L9637
+
+
+Table 5.       Electrical characteristics (continued)
+   Symbol                   Parameter                        Test condition                Min.       Typ.      Max.       Unit
+
+                                                  LO output status HIGH
+    VLhigh      Input voltage HIGH state          4.5 V  VS  18 V               0.55VS                -            VS     V
+                                                  LO output status HIGH 18 V < VS   12
+    VLIhys      Input threshold hysteresis        VLIhigh - VLIlow                            -     0.025VS          0.8    V
+                                                  VLI  VS VS, VCC  0 or
+       ILI      Input current                                                                -5         4            25     µA
+                                                           VS, VCC = open
+  CKi,LO,RX     Internal output capacities                                                    -         -            20     pF
+    fLI-LO                                        9 V < VS < 16 V (external loads)
+    fK-RX       Transmission frequency            RKO = 510 , CK  1.3 nF                    -         -            50    kHz
+     fTX-k                                        in active mode see Figure 5
+
+    trLI-LO
+    trK-RX      Rise time                         for the definition of tr, tf see            -         2            6      µs
+    trTX-K                                        Figure 3
+    tfLI-LO                                       9 V < VS < 16 V (external loads)
+    tfK-RX      Fall time                         RKO = 510 , CK  1.3 nF                    -         2            6      µs
+    tfTX-K
+  tOFF,LI-LO
+  tOFF,K-RX     Switch OFF time                   for the definition of ton, tOFF see         -         4            17     µs
+                                                  Figure 3.
+  tOFF,TX-K
+                                                  9 V < VS < 16 V (external loads)
+  tON,LI-LO                                       RKO = 510 , CK  1.3 nF
+  tON,K-RX      Switch ON time                    (inactive mode see Figure 5)                -         4            17     µs
+  tON,TX-K
+1. Specs are tested at 5V only. Compliance on Vcc full range is guaranteed by design.
+2. For output currents lower than this value a series protection diode can become active. See also Figure 8 and 9.
+
+
+
+
+6/15                                                 Doc ID 1765 Rev 8
+L9637                                                                     Electrical specification
+
+
+        Figure 3.   Input to output timings and output pulse shape
+                         VI
+
+
+
+
+                                                                                  t
+
+
+
+
+                              VOUT
+
+                                                  80%     80%
+
+
+
+
+                                     20%                                20%
+
+
+
+
+                                             tr                    tf         t
+
+                                     t OFF                  t ON
+
+
+
+
+                                      Doc ID 1765 Rev 8                                       7/15
+Electrical specification                                                                                                     L9637
+
+
+Figure 4.        ISO application circuit
+
+                                                                                                                 VCC
+                                               VS
+                                                                                             RTX     RLO   RRX
+
+            VS                    40V                                                                                          5V
+                                  R KO
+                                                                                                                 TX          VCC
+                                                                                         -
+                                                                                                                       I/O
+  510 Ohm                     K            C K K                                         +
+                                                                          IK OFF
+                                                                                                   1,75V
+
+                                                                                                                 RX
+  0.4 Ohm        Diagnostic                                                                                            I/O
+                                                                                     -
+                 Tester                                                                                                       uP
+                                                                                     +
+
+                                                     LI                                                          LO
+                                                                                                                       I/O
+                                                                                     -
+                              L                                                      +
+                                                                          ILI
+
+
+                                                                                                                 GND         VDD
+
+
+                                                              ECU1
+                                  K Line
+
+                                            L Line
+
+
+
+
+                                                          K
+
+
+                                                     CK
+
+
+
+
+                                                      LI
+
+
+
+
+                                                              ECU2
+
+
+
+
+8/15                                                                 Doc ID 1765 Rev 8
+L9637                                                                        Functional description
+
+
+3       Functional description
+
+        The L9637 is a monolithic bus driver designed to provide bidirectional serial communication
+        in automotive diagnostic applications according to the specification "Diagnostic Systems
+        ISO9141".
+        The device provides a bidirectional link, called K, to the VBat related diagnosis bus. It also
+        includes a separate comparator L which is also able to be linked to the VBat bus. The input
+        TX and output RX of K are related to VCC with her integrated pull up resistances. Also the L
+        comparator output LO has a pull up resistance connected to VCC.
+        The maximum external pull up resistance at K related to VS should not be higher than RKO 
+        5 kto achieve clear output ON conditions.
+        All VBat bus defined inputs LI and K have supply voltage dependent thresholds together with
+        sufficient hysteresis to suppress line spikes. These pins are protected against overvoltages,
+        shorts to GND and VS and can also be driven beyond VS and GND.
+        These features are also given for TX, RX and LI only taking into account the behavior of the
+        internal pull up resistances. The thermal shut down function switches OFF the K output if
+        the chip temperature increases above the thermal shut down threshold. To reactivate K
+        again the temperature must decrease below the K switch ON temp. To achieve no fault for
+        VS undervoltage conditions the outputs will be switched OFF and stay at high impedance.
+        The device is also protected against reverse battery condition. During lack of VS or GND all
+        pins shows high impedance characteristic. To realize a lack of the VS related bus line LI and
+        K the outputs LO and RX shows defined ON status.
+        Suppressing all 4 classes of "Schaffner" signals all pins can be load with short energy
+        pulses of max. ±0.2 mJ. All these features together with a high possible baud rate
+        >50Kbaud, controlled output slopes for low EMI, a wide power supply voltage range and a
+        very small quiescent current during OFF (TX LI K=High) condition ISoff typ  120 µA, and a
+        real standby function with zero power consumption ISSB typ  1 µA during system de
+        powering VCC  0.5 V make this device high efficient for automotive bus system.
+        After wake up of the system from OFF or SB condition the first output signal will have an
+        additional delay time tdtyp  5 µs see also Figure 5.
+        The typical output voltage behavior for the K, LO, RX outputs as a function of the output
+        current is shown in Figure 6. Figure 7 shows a waveform of the output signal when the low
+        level changes from RON * IOUT to IOUT * 2 * RON + UBE state. This variation occurs due to too
+        low output current or after a negative transient forced to the output or to the supply voltage
+        line.
+
+
+
+
+                                       Doc ID 1765 Rev 8                                          9/15
+Functional description                                                                                   L9637
+
+
+Figure 5.    Typical timing for mode transitions
+
+             O FF                      a c ti v e              O FF                          a c tiv e
+
+
+
+
+        LI
+
+
+
+
+        LO
+
+
+
+
+        TX
+
+
+
+
+        K
+
+
+
+
+    RX
+
+
+
+
+                     td   t ON                                          td   t ON
+                                 LI - LO                                            TX - K
+
+
+
+
+10/15                                               Doc ID 1765 Rev 8
+L9637                                                                                                                     Functional description
+
+
+        Figure 6.          Output characteristics at K, LO, RX
+
+                IO UT
+
+
+
+
+            IOU T
+                    M IN
+
+
+                                                                                        V OUT      = IO U T * R D S O N
+                                      DS ON
+                                     R
+
+
+
+
+                                                p r o t e c tio n d i o d e             V OUT      = IO U T * 2 * R D S O N + U B E
+
+
+                                                                                                                                       VO UT
+                                                                                                   0 .8 V
+
+
+
+
+        Figure 7.          Output signal shape related to output current
+
+
+
+
+                                    V IN
+
+
+
+
+                                                                                                                                               t
+
+
+
+
+                                    VOUT
+
+
+
+
+           IO U T * 2 * R D S O N + U B E
+
+                       IO U T * R D S O N
+
+                                                                                                        IO U T > IO U T                        t
+                                                                                                                          M IN
+                                              IO U T > IO U T
+                                                                M IN
+                                                                         I O U T < IO U T
+                                                                                            M IN
+
+
+
+
+                                              Doc ID 1765 Rev 8                                                                            11/15
+Functional description                                                                                                                                                                     L9637
+
+
+           Figure 8.                 EMS performance (ISO 9141 bus system)
+
+
+
+                         =      V S = 1 2V                                                 510 Ohm
+
+
+
+
+                                                        VS
+                         50 Ohm
+
+                                             TX                         K                                                                     P ro b e       4 0 dB       R h o d e & S c h w a rtz
+                                                  IS O i n te rfa c e                                               136 Ohm
+                                                                                                                                          NAP - 73
+                                                                                                                                                                                  S MG
+                     1 0k H z
+                                                                                                    1 .5 n F                                                                0 .1 - 1 0 0 0 M H z
+                                                                                                                                                         P im a x = 5 W
+
+
+
+                                                                                                                         68 Ohm
+
+
+
+
+                                                        VS                                                                               Pi
+                 D
+
+                                             RX                         K
+
+                                                  IS O i n te rfa c e
+               Signal comparison                                                                                                         NAP
+
+                 Δ≤±
+                   D£ 10%
+                        10%
+
+
+
+
+           Figure 9.                 Input power vs. frequency diagram
+                     P i (m W )
+
+
+
+
+                      10000                                                       n o t i n c id e n t p o w e r re s i s ta n t
+
+
+
+                        5000
+
+
+
+
+                        1000                                                         in c id e n t p o w e r r e s is t a n t
+
+
+
+
+                             100
+                                                                                                                                                                             f (M H z)
+                                    1                                        10                                                    100                          1000
+
+
+
+
+12/15                                                                       Doc ID 1765 Rev 8
+L9637                                                                                         Package information
+
+
+4       Package information
+
+        In order to meet environmental requirements, ST offers these devices in different grades of
+        ECOPACK® packages, depending on their level of environmental compliance. ECOPACK®
+        specifications, grade definitions and product status are available at: www.st.com.
+        ECOPACK® is an ST trademark.
+
+        Figure 10. SO8 mechanical data and package dimensions
+                                    mm                            inch
+                DIM.
+                          MIN.      TYP.     MAX.       MIN.      TYP.     MAX.        OUTLINE AND
+                  A                          1.750                        0.0689
+                                                                                     MECHANICAL DATA
+                 A1      0.100               0.250 0.0039                 0.0098
+                 A2      1.250                        0.0492
+                  b      0.280               0.480 0.0110                 0.0189
+                  c      0.170               0.230 0.0067                 0.0091
+
+                D (1)    4.800     4.900     5.000 0.1890 0.1929 0.1969
+
+                  E      5.800     6.000     6.200 0.2283 0.2362 0.2441
+
+                E1 (2)   3.800     3.900     4.000 0.1496 0.1535 0.1575
+
+                  e                1.270                        0.0500
+                  h      0.250               0.500 0.0098                 0.0197
+                  L      0.400               1.270 0.0157                 0.0500
+                 L1                1.040                        0.0409
+                  k         0˚                 8˚        0˚                     8˚
+                 ccc                         0.100                        0.0039
+               Notes: 1. Dimensions D does not include mold flash,
+                         protrusions or gate burrs.
+                         Mold flash, potrusions or gate burrs shall not
+                         exceed 0.15mm in total (both side).
+                      2. Dimension “E1” does not include interlead flash
+                                                                                          SO-8
+                         or protrusions. Interlead flash or protrusions shall
+                         not exceed 0.25mm per side.
+
+
+
+
+                                                                                                    0016023 D
+
+
+
+
+                                                          Doc ID 1765 Rev 8                                     13/15
+Revision history                                                                                         L9637
+
+
+5          Revision history
+
+           Table 6.       Document revision history
+                   Date       Revision                                 Changes
+
+             24-Jan-2002         5       Initial release.
+                                         Document reformatted.
+             07-Nov-2008         6       Added Table 1: Device summary on page 1.
+                                         Updated Section 4: Package information on page 13.
+                                         Updated the values of “stabilized voltage” and “transmission
+             15-Jun-2009         7
+                                         frequency” parameters on Table 5: Electrical characteristics.
+             20-Sep-2013         8       Updated disclaimer.
+
+
+
+
+14/15                                      Doc ID 1765 Rev 8
+L9637
+
+
+
+
+                                                           Please Read Carefully:
+
+
+Information in this document is provided solely in connection with ST products. STMicroelectronics NV and its subsidiaries (“ST”) reserve the
+right to make changes, corrections, modifications or improvements, to this document, and the products and services described herein at any
+time, without notice.
+All ST products are sold pursuant to ST’s terms and conditions of sale.
+Purchasers are solely responsible for the choice, selection and use of the ST products and services described herein, and ST assumes no
+liability whatsoever relating to the choice, selection or use of the ST products and services described herein.
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted under this document. If any part of this
+document refers to any third party products or services it shall not be deemed a license grant by ST for the use of such third party products
+or services, or any intellectual property contained therein or considered as a warranty covering the use in any manner whatsoever of such
+third party products or services or any intellectual property contained therein.
+
+
+UNLESS OTHERWISE SET FORTH IN ST’S TERMS AND CONDITIONS OF SALE ST DISCLAIMS ANY EXPRESS OR IMPLIED
+WARRANTY WITH RESPECT TO THE USE AND/OR SALE OF ST PRODUCTS INCLUDING WITHOUT LIMITATION IMPLIED
+WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE (AND THEIR EQUIVALENTS UNDER THE LAWS
+OF ANY JURISDICTION), OR INFRINGEMENT OF ANY PATENT, COPYRIGHT OR OTHER INTELLECTUAL PROPERTY RIGHT.
+ST PRODUCTS ARE NOT DESIGNED OR AUTHORIZED FOR USE IN: (A) SAFETY CRITICAL APPLICATIONS SUCH AS LIFE
+SUPPORTING, ACTIVE IMPLANTED DEVICES OR SYSTEMS WITH PRODUCT FUNCTIONAL SAFETY REQUIREMENTS; (B)
+AERONAUTIC APPLICATIONS; (C) AUTOMOTIVE APPLICATIONS OR ENVIRONMENTS, AND/OR (D) AEROSPACE APPLICATIONS
+OR ENVIRONMENTS. WHERE ST PRODUCTS ARE NOT DESIGNED FOR SUCH USE, THE PURCHASER SHALL USE PRODUCTS AT
+PURCHASER’S SOLE RISK, EVEN IF ST HAS BEEN INFORMED IN WRITING OF SUCH USAGE, UNLESS A PRODUCT IS
+EXPRESSLY DESIGNATED BY ST AS BEING INTENDED FOR “AUTOMOTIVE, AUTOMOTIVE SAFETY OR MEDICAL” INDUSTRY
+DOMAINS ACCORDING TO ST PRODUCT DESIGN SPECIFICATIONS. PRODUCTS FORMALLY ESCC, QML OR JAN QUALIFIED ARE
+DEEMED SUITABLE FOR USE IN AEROSPACE BY THE CORRESPONDING GOVERNMENTAL AGENCY.
+
+
+Resale of ST products with provisions different from the statements and/or technical features set forth in this document shall immediately void
+any warranty granted by ST for the ST product or service described herein and shall not create or extend in any manner whatsoever, any
+liability of ST.
+                         ST and the ST logo are trademarks or registered trademarks of ST in various countries.
+                        Information in this document supersedes and replaces all information previously supplied.
+         The ST logo is a registered trademark of STMicroelectronics. All other names are the property of their respective owners.
+
+
+                                               © 2013 STMicroelectronics - All rights reserved
+
+
+                                                   STMicroelectronics group of companies
+ Australia - Belgium - Brazil - Canada - China - Czech Republic - Finland - France - Germany - Hong Kong - India - Israel - Italy - Japan -
+   Malaysia - Malta - Morocco - Philippines - Singapore - Spain - Sweden - Switzerland - United Kingdom - United States of America
+                                                                 www.st.com
+
+
+
+
+                                                            Doc ID 1765 Rev 8                                                            15/15
+

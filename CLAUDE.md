@@ -74,4 +74,23 @@ kicad-happy in `$KICAD_HAPPY_DIR`, Freerouting in `$FREEROUTING_JAR`.
 
 ## Progetto corrente
 
+**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** requisiti (in attesa di approvazione).
+
+Interfaccia K-line (ISO 9141 / KWP2000) tra la presa diagnostica di una Ducati 749 e un datalogger basato su ESP32.
+
+### Requisiti
+
+- Lato moto: presa con solo **K-line** e **GND**. Segnale 0 … VBAT (fino a ~14,4 V con motore acceso), tipicamente 10400 baud.
+- Lato datalogger: collegamento con **header standard 2,54 mm** (adatto alla millefori). Segnali: `VBAT` (12 V), `3V3`, `GND`, `TX`, `RX`.
+- `VBAT` arriva dal datalogger, già protetto a monte (TVS P6KE18CA tra 12 V e GND + diodo serie 1N5822): sulla scheda arriva ~VBAT − 0,4 V.
+- Logica alimentata a **3,3 V** dall'ESP32; livelli TX/RX a 3,3 V, collegamento diretto ai GPIO (senza traslatori di livello).
+- Transceiver: **ST L9637D** (VCC ammesso 3–7 V, datasheet rev 8 pag. 4).
+- La scheda fa da "tester": pull-up da ~510 Ω tra K e VBAT (datasheet pag. 8).
+- Produzione JLCPCB, solo parti JLC in Economic PCBA; connettori a foro passante saldati a mano.
+- Ambiente: moto (vibrazioni, transitori, ESD sulla presa diagnostica, −20…+85 °C).
+
+### Blocchi dello schema
+
+1. Unico blocco: transceiver K-line + protezioni + connettori.
+
 <!-- Da compilare per ogni progetto: nome, documento dei requisiti, blocchi dello schema e stato di avanzamento. -->
