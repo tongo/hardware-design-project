@@ -2,6 +2,9 @@
 
 Data: 2026-12-03 – Blocco: unico (transceiver K-line + protezione + connettori) – Fase: schema elettrico
 
+**Stato: APPROVATO dall'utente il 2026-12-03.** L'utente ha valutato e scartato l'alternativa a resistenza singola (510 Ω 2010, C3013309, Extended)
+e ha confermato il pull-up 4 × 2 kΩ 1206 Basic.
+
 Revisione dello schema dopo la revisione indipendente:
 - pull-up 4 × 2 kΩ (al posto di 2 × 1 kΩ);
 - TVS unidirezionale SMAJ18A (al posto di SMAJ18CA);
