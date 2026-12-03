@@ -11,7 +11,7 @@
 | Prezzo unitario (2026-11-21) | 1,73 USD (1+), 1,47 USD (10+) |
 | Stato ciclo di vita (fonte, data) | **Active** – https://www.st.com/en/automotive-analog-and-power/l9637.html, verificato dall'utente dal browser il 2026-12-03 |
 | Datasheet | `docs/datasheets/ST_L9637_ds.pdf`, rev 8, settembre 2013 |
-| Footprint KiCad | Package_SO:SOIC-8_3.9x4.9mm_P1.27mm |
+| Footprint KiCad | kline:SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL (importato da LCSC con easyeda2kicad; pin verificati vs pag. 3) |
 
 ## Requisiti d'uso
 
