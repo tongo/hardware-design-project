@@ -43,10 +43,10 @@ def main():
     # Sopra: etichette del morsetto, sopra ciascun pin
     for pad in fps["J2"].Pads():
         p = pad.GetPosition()
-        name = pad.GetNetname().lstrip("/")
+        name = {"VBAT": "12V"}.get(pad.GetNetname().lstrip("/"), pad.GetNetname().lstrip("/"))
         add_text(board, name, pcbnew.ToMM(p.x), pcbnew.ToMM(p.y) - 2.4, pcbnew.F_SilkS)
     # Sotto: nomi dei pin di J1
-    labels = {"1": "12V", "2": "GND", "3": "3V3", "4": "TX", "5": "RX"}
+    labels = {"1": "GND", "2": "3V3", "3": "TX", "4": "RX"}
     for pad in fps["J1"].Pads():
         p = pad.GetPosition()
         add_text(board, labels[pad.GetNumber()], pcbnew.ToMM(p.x) + 3.6, pcbnew.ToMM(p.y), pcbnew.B_SilkS)

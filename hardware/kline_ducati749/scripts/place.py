@@ -6,10 +6,10 @@ Rilanciabile: riposiziona tutto da zero. Con --clear-tracks cancella anche piste
 Regola: almeno 1 mm tra i pad SMD e i pad dei componenti a foro passante (si saldano a mano sul lato sopra).
 
 Geometria concordata con l'utente (2026-12-04), vista dall'alto (lato SMD), origine in alto a sinistra (100, 100):
-- scheda verticale 15 x 20.9 mm;
-- J2 morsetto KF301-5.0 sulla faccia SOTTO, in alto, ingresso fili verso il bordo superiore, plastica a filo del bordo
+- scheda verticale 15 x 18.36 mm (morsetto largo 15 mm, a filo dei due bordi);
+- J2 morsetto KF301-5.0-3P (K, GND, 12V da sinistra) sulla faccia SOTTO, in alto, ingresso fili verso il bordo superiore, plastica a filo del bordo
   (sporge oltre il bordo della millefori);
-- J1 header 1x5 sulla faccia SOTTO, colonna sul bordo sinistro in basso, plastica a filo dei bordi sinistro e inferiore;
+- J1 header 1x4 (GND, 3V3, TX, RX) sulla faccia SOTTO, colonna sul bordo sinistro in basso, plastica a filo dei bordi sinistro e inferiore;
 - 0.5 mm tra la plastica di J2 e la plastica di J1;
 - tutti gli SMD sul lato sopra (Economic PCBA monta un solo lato).
 """
@@ -31,17 +31,20 @@ GAP = 0.5                      # plastica morsetto -> plastica header
 HDR_HALF = 1.27                # header: mezza larghezza della plastica
 J1_X = X0 + HDR_HALF
 J1_Y1 = TB_PIN_Y + TB_BACK + GAP + HDR_HALF     # pin 1 di J1
-H = (J1_Y1 + 4 * 2.54 + HDR_HALF) - Y0          # plastica di J1 a filo del bordo inferiore
+J1_PINS = 4
+H = (J1_Y1 + (J1_PINS - 1) * 2.54 + HDR_HALF) - Y0   # plastica di J1 a filo del bordo inferiore
 
 # SMD sul lato sopra: (x, y, rotazione in gradi)
 TOP = {
-    "D1": (101.6, 104.0, 90),     # TVS verticale a sinistra del morsetto, catodo (pad 1) in alto verso K
-    "D2": (108.3, 106.9, 180),    # anti-ritorno VBAT (anodo a sinistra) -> VPU (catodo a destra)
-    "R1": (105.0, 112.0, 270), "R2": (107.35, 112.0, 270),   # pad 1 (VPU) in alto, pad 2 (K) in basso
-    "R3": (109.7, 112.0, 270), "R4": (112.05, 112.0, 270),
-    "U1": (108.6, 117.7, 0),      # orientamento scelto sotto (pin 1-4 verso J1)
-    "C2": (103.6, 117.7, 90),     # disaccoppiamento VCC (pin 3)
-    "C1": (113.7, 117.7, 90),     # disaccoppiamento VS (pin 7)
+    # fascia tra morsetto e header (y 105.8...107.6), a >= 1 mm dai pad del morsetto
+    "D1": (104.5, 106.7, 0),      # TVS orizzontale: catodo (pad 1) sotto il pin K del morsetto, anodo verso GND
+    "D2": (111.5, 106.7, 0),      # anti-ritorno: anodo (pad 2, VBAT) verso il pin 12V del morsetto, catodo (VPU) a sinistra
+    # pull-up 2 x 2: riga alta pad 1 (VPU) in alto; riga bassa pad 1 (VPU) in basso -> i pad K si guardano
+    "R1": (104.4, 110.7, 270), "R2": (106.75, 110.7, 270),
+    "R3": (104.4, 115.4, 90), "R4": (106.75, 115.4, 90),
+    "U1": (111.6, 112.9, 0),      # pin 5-8 (GND, K, VS, LI) in alto, pin 1-4 (RX, LO, VCC, TX) in basso
+    "C1": (112.0, 108.5, 0),      # disaccoppiamento VS (pin 7), tra D2 e U1
+    "C2": (112.2, 117.4, 0),      # disaccoppiamento VCC (pin 3), sotto U1
 }
 
 
@@ -109,7 +112,7 @@ def main():
     for ang in (0, 180):
         j1.SetOrientationDegrees(ang)
         j1.SetPosition(pt(J1_X, J1_Y1))
-        if pad_pos(j1, "5")[1] > pad_pos(j1, "1")[1]:
+        if pad_pos(j1, str(J1_PINS))[1] > pad_pos(j1, "1")[1]:
             break
 
     for ref, (x, y, r) in TOP.items():
@@ -117,19 +120,6 @@ def main():
         to_top(f)
         f.SetOrientationDegrees(r)
         f.SetPosition(pt(x, y))
-
-    # U1: pin 1-4 verso sinistra (J1)
-    u1 = fps["U1"]
-    for ang in (90, 270):
-        u1.SetOrientationDegrees(ang)
-        if pad_pos(u1, "1")[0] < u1.GetPosition().x / 1e6:
-            break
-    # D1: catodo (pad 1) dal lato del pin K del morsetto
-    d1 = fps["D1"]
-    for ang in (90, 270):
-        d1.SetOrientationDegrees(ang)
-        if pad_pos(d1, "1")[1] < pad_pos(d1, "2")[1]:
-            break
 
     # Con --clear-tracks cancella piste e via (prima di rifare lo sbroglio)
     if "--clear-tracks" in sys.argv:
