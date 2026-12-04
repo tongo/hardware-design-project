@@ -2,7 +2,8 @@
 """Posizionamento componenti, bordo scheda e classi delle piste per kline_ducati749.
 
 Uso: /opt/venv/bin/python hardware/kline_ducati749/scripts/place.py
-Rilanciabile: riposiziona tutto da zero (le piste esistenti non vengono toccate).
+Rilanciabile: riposiziona tutto da zero. Con --clear-tracks cancella anche piste e via.
+Regola: almeno 1 mm tra i pad SMD e i pad dei componenti a foro passante (si saldano a mano sul lato sopra).
 
 Geometria concordata con l'utente (2026-12-04), vista dall'alto (lato SMD), origine in alto a sinistra (100, 100):
 - scheda verticale 15 x 20.9 mm;
@@ -13,6 +14,7 @@ Geometria concordata con l'utente (2026-12-04), vista dall'alto (lato SMD), orig
 - tutti gli SMD sul lato sopra (Economic PCBA monta un solo lato).
 """
 import json
+import sys
 from pathlib import Path
 
 import pcbnew
@@ -33,10 +35,10 @@ H = (J1_Y1 + 4 * 2.54 + HDR_HALF) - Y0          # plastica di J1 a filo del bord
 
 # SMD sul lato sopra: (x, y, rotazione in gradi)
 TOP = {
-    "D1": (107.5, 101.45, 0),     # TVS tra i due pin del morsetto, catodo verso K
-    "D2": (108.6, 107.0, 180),    # anti-ritorno VBAT (anodo a sinistra) -> VPU (catodo a destra)
-    "R1": (105.2, 112.0, 270), "R2": (107.45, 112.0, 270),   # pad 1 (VPU) in alto, pad 2 (K) in basso
-    "R3": (109.7, 112.0, 270), "R4": (111.95, 112.0, 270),
+    "D1": (101.6, 104.0, 90),     # TVS verticale a sinistra del morsetto, catodo (pad 1) in alto verso K
+    "D2": (108.3, 106.9, 180),    # anti-ritorno VBAT (anodo a sinistra) -> VPU (catodo a destra)
+    "R1": (105.0, 112.0, 270), "R2": (107.35, 112.0, 270),   # pad 1 (VPU) in alto, pad 2 (K) in basso
+    "R3": (109.7, 112.0, 270), "R4": (112.05, 112.0, 270),
     "U1": (108.6, 117.7, 0),      # orientamento scelto sotto (pin 1-4 verso J1)
     "C2": (103.6, 117.7, 90),     # disaccoppiamento VCC (pin 3)
     "C1": (113.7, 117.7, 90),     # disaccoppiamento VS (pin 7)
@@ -123,10 +125,16 @@ def main():
         if pad_pos(u1, "1")[0] < u1.GetPosition().x / 1e6:
             break
     # D1: catodo (pad 1) dal lato del pin K del morsetto
-    k_pad = next(p for p in j2.Pads() if p.GetNetname().endswith("K"))
-    kx = pcbnew.ToMM(k_pad.GetPosition().x)
     d1 = fps["D1"]
-    d1.SetOrientationDegrees(0 if kx < X0 + W / 2 else 180)
+    for ang in (90, 270):
+        d1.SetOrientationDegrees(ang)
+        if pad_pos(d1, "1")[1] < pad_pos(d1, "2")[1]:
+            break
+
+    # Con --clear-tracks cancella piste e via (prima di rifare lo sbroglio)
+    if "--clear-tracks" in sys.argv:
+        for t in list(board.GetTracks()):
+            board.Delete(t)
 
     pcbnew.SaveBoard(str(PCB), board)
 
