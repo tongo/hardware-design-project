@@ -10,6 +10,13 @@ footprint importato da LCSC C474881) al posto dell'header 1×2. Il componente è
 - Controlli ripetuti: ERC 0 errori / 0 warning; netlist invariata (J2.1 = K, J2.2 = GND); check-bom invariato.
 - Il morsetto è ora il punto della scheda esposto verso la moto: in fase PCB D1 va messo subito accanto a J2.
 
+**Modifica del 2026-12-04 (seconda, richiesta dell'utente):** J2 diventa un morsetto a 3 poli KF301-5.0-3P (C474882, footprint LCSC):
+1 = K, 2 = GND, 3 = 12V (VBAT). Il 12V arriva dal datalogger attraverso il morsetto, sempre a valle del suo P6KE18CA + 1N5822,
+quindi le considerazioni sulla protezione restano valide. J1 diventa 1×4 (GND, 3V3, TX, RX).
+- Controlli ripetuti: ERC 0 errori / 0 warning; netlist verificata (VBAT = C1, D2 anodo, J2.3, U1.7, U1.8).
+- Rischio da ricordare: sul morsetto il 12V sta accanto alla K-line (separati dal GND centrale). Non collegare mai il 12V
+  della batteria direttamente al morsetto: salterebbe la protezione del datalogger.
+
 Revisione dello schema dopo la revisione indipendente:
 - pull-up 4 × 2 kΩ (al posto di 2 × 1 kΩ);
 - TVS unidirezionale SMAJ18A (al posto di SMAJ18CA);

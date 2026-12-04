@@ -74,21 +74,24 @@ kicad-happy in `$KICAD_HAPPY_DIR`, Freerouting in `$FREEROUTING_JAR`.
 
 ## Progetto corrente
 
-**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** schema v0.1 **approvato dall'utente il 2026-12-03**; prossima fase: PCB (da avviare su richiesta dell'utente). Report: `docs/reports/2026-12-03-schema-kline.md`.
+**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** schema v0.1 approvato il 2026-12-03 (modificato su richiesta il 2026-12-04: morsetto 3 poli, J1 a 4 pin); **PCB in corso** (15 × 20 mm, DRC pulito, verifiche e report da completare). Report: `docs/reports/2026-12-03-schema-kline.md`.
 
 Interfaccia K-line (ISO 9141 / KWP2000) tra la presa diagnostica di una Ducati 749 e un datalogger basato su ESP32.
 
 ### Requisiti
 
 - Lato moto: presa con solo **K-line** e **GND**. Segnale 0 … VBAT (fino a ~14,4 V con motore acceso), tipicamente 10400 baud.
-- Lato datalogger: collegamento con **header standard 2,54 mm** (adatto alla millefori). Segnali: `VBAT` (12 V), `3V3`, `GND`, `TX`, `RX`.
+- Lato datalogger: **header 1×4 passo 2,54 mm** (adatto alla millefori) con `GND`, `3V3`, `TX`, `RX`; il 12V (`VBAT`) arriva dal datalogger tramite il morsetto J2.
 - `VBAT` arriva dal datalogger, già protetto a monte (TVS P6KE18CA tra 12 V e GND + diodo serie 1N5822): sulla scheda arriva ~VBAT − 0,4 V.
 - Logica alimentata a **3,3 V** dall'ESP32; livelli TX/RX a 3,3 V, collegamento diretto ai GPIO (senza traslatori di livello).
 - Transceiver: **ST L9637D** (VCC ammesso 3–7 V, datasheet rev 8 pag. 4).
 - La scheda fa da "tester": pull-up da ~510 Ω tra K e VBAT (datasheet pag. 8).
 - Connessioni (componenti dell'utente, saldati a mano, nessun connettore nella BOM JLC):
-  - J1: fori per **header 1×5 passo 2,54 mm** verso il datalogger;
-  - J2: **morsetto a vite 2 poli KF301-5.0-2P, passo 5,0 mm** (rif. LCSC C474881) per K e GND della moto (modifica del 2026-12-04).
+  - J1: fori per **header 1×4 passo 2,54 mm** verso il datalogger (1=GND, 2=3V3, 3=TX, 4=RX);
+  - J2: **morsetto a vite 3 poli KF301-5.0-3P, passo 5,0 mm** (rif. LCSC C474882): K e GND della moto + 12V dal datalogger
+    (già protetto da P6KE18CA + 1N5822), ordine da sinistra K – GND – 12V (modifica del 2026-12-04).
+- Meccanica PCB (concordata il 2026-12-04): scheda verticale 15 × 20 mm; J2 sulla faccia sotto, in alto, fili dal bordo superiore,
+  a sbalzo oltre la millefori; J1 sulla faccia sotto, bordo sinistro; 0,5 mm tra plastica di J2 e plastica di J1; SMD solo sopra.
 - Produzione JLCPCB, solo parti JLC in Economic PCBA.
 - Ambiente: moto (vibrazioni, transitori, ESD sulla presa diagnostica, −20…+85 °C).
 
