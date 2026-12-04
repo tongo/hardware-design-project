@@ -74,7 +74,7 @@ kicad-happy in `$KICAD_HAPPY_DIR`, Freerouting in `$FREEROUTING_JAR`.
 
 ## Progetto corrente
 
-**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** schema v0.1 approvato il 2026-12-03 (modificato su richiesta il 2026-12-04: morsetto 3 poli, J1 a 4 pin); **PCB verificato, in attesa di approvazione** (15 × 20 mm, piste a mano con `scripts/route_manual.py`, DRC 0 errori con regole 12 V del progetto, EMC 94/100, revisione indipendente fatta; aperto: misura del morsetto col calibro). Report: `docs/reports/2026-12-03-schema-kline.md`, `docs/reports/2026-12-04-pcb-kline.md`.
+**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** schema v0.1 approvato il 2026-12-03 (modificato su richiesta il 2026-12-04: morsetto 3 poli, J1 a 4 pin); **PCB verificato, in attesa di approvazione** (15 × 20 mm, piste a mano con `scripts/route_manual.py`, DRC 0 errori con regole 12 V del progetto, EMC 94/100, revisione indipendente fatta; misure del morsetto confermate dal disegno Kefa). Report: `docs/reports/2026-12-03-schema-kline.md`, `docs/reports/2026-12-04-pcb-kline.md`.
 
 Interfaccia K-line (ISO 9141 / KWP2000) tra la presa diagnostica di una Ducati 749 e un datalogger basato su ESP32.
 
