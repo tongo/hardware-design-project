@@ -96,6 +96,7 @@
 		(property "Reference" "C2"
 			(at 0 -1.43 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "13ce3b88-2da4-469c-bea3-a579c73a44b3")
 			(effects
 				(font
@@ -107,6 +108,7 @@
 		(property "Value" "100nF 50V"
 			(at 0 1.43 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "518967eb-f40d-467b-b76f-7cd675d5bd1f")
 			(effects
 				(font
@@ -269,6 +271,7 @@
 		(property "Reference" "R3"
 			(at 0 -1.83 270)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "ce9ceab6-f677-4a2c-9646-f353b2112aad")
 			(effects
 				(font
@@ -280,6 +283,7 @@
 		(property "Value" "2k 1206"
 			(at 0 1.83 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "a439c83a-158d-4158-9721-2d3845a88062")
 			(effects
 				(font
@@ -442,6 +446,7 @@
 		(property "Reference" "R1"
 			(at 0 -1.83 270)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "e7acc9fa-a409-4749-b24c-0cc59e194c47")
 			(effects
 				(font
@@ -453,6 +458,7 @@
 		(property "Value" "2k 1206"
 			(at 0 1.83 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "2b0a2f72-7f91-4d2e-9cfb-9b038e273f27")
 			(effects
 				(font
@@ -615,6 +621,7 @@
 		(property "Reference" "R2"
 			(at 0 -1.83 270)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "0ef670f4-890f-46ab-8785-a70417440b96")
 			(effects
 				(font
@@ -626,6 +633,7 @@
 		(property "Value" "2k 1206"
 			(at 0 1.83 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "a8366d42-c93e-494b-9307-bd3d795a1534")
 			(effects
 				(font
@@ -786,6 +794,7 @@
 		(property "Reference" "U1"
 			(at 0 -6.6 270)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "817bd0d7-f3aa-4ccc-933d-8c7bc387387a")
 			(effects
 				(font
@@ -797,6 +806,7 @@
 		(property "Value" "L9637D"
 			(at 0 6.6 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "e3054d87-b7bd-4efc-92f9-d2dd955912cb")
 			(effects
 				(font
@@ -1203,6 +1213,7 @@
 		(property "Reference" "R4"
 			(at 0 -1.83 270)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "939f9cec-83ce-4b35-8c1d-d51e14556e24")
 			(effects
 				(font
@@ -1214,6 +1225,7 @@
 		(property "Value" "2k 1206"
 			(at 0 1.83 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "cfc952ea-7a4c-47f5-bc4c-3897bd269494")
 			(effects
 				(font
@@ -1376,6 +1388,7 @@
 		(property "Reference" "D1"
 			(at 0 -2.5 270)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "37423eb9-9a7b-431b-983a-04e9aaa71aa6")
 			(effects
 				(font
@@ -1387,6 +1400,7 @@
 		(property "Value" "SMAJ18A"
 			(at 0 2.6 270)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "07e360a7-c571-46fc-bfa2-090b6638c2f2")
 			(effects
 				(font
@@ -1681,6 +1695,7 @@
 		(property "Reference" "D2"
 			(at 0 -2 180)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "823879a6-624b-447c-8b35-9307ad9b9d83")
 			(effects
 				(font
@@ -1692,6 +1707,7 @@
 		(property "Value" "1N4148W"
 			(at 0 2.1 180)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "bc8e93d9-68c0-4c90-9254-196475fb2526")
 			(effects
 				(font
@@ -1996,6 +2012,7 @@
 		(property "Reference" "C1"
 			(at 0 -1.43 90)
 			(layer "F.SilkS")
+			(hide yes)
 			(uuid "799e8672-00aa-4d98-8aa3-709a7e0ebeae")
 			(effects
 				(font
@@ -2007,6 +2024,7 @@
 		(property "Value" "100nF 50V"
 			(at 0 1.43 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "2a81e3f5-6db8-4bfa-9be3-634a03404272")
 			(effects
 				(font
@@ -2169,6 +2187,7 @@
 		(property "Reference" "J1"
 			(at 0 2.38 0)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "cd3c0fe2-18f6-4d56-85af-b3ffb0b51c04")
 			(effects
 				(font
@@ -2181,6 +2200,7 @@
 		(property "Value" "DATALOGGER"
 			(at 0 -12.54 0)
 			(layer "B.Fab")
+			(hide yes)
 			(uuid "7480473c-0a33-44ef-8412-d839b302e11d")
 			(effects
 				(font
@@ -2443,6 +2463,7 @@
 		(property "Reference" "J2"
 			(at 0 4 180)
 			(layer "B.SilkS")
+			(hide yes)
 			(uuid "0fa0425f-7256-4cd8-ba4d-d8b7db0c6755")
 			(effects
 				(font
@@ -2455,6 +2476,7 @@
 		(property "Value" "MOTO K-LINE"
 			(at 0 -4 180)
 			(layer "B.Fab")
+			(hide yes)
 			(uuid "91a344ec-0c14-4ca4-8a1c-cac961c28416")
 			(effects
 				(font
@@ -2811,6 +2833,124 @@
 		(fill no)
 		(layer "Edge.Cuts")
 		(uuid "9bd0758d-e0b0-4d6a-8972-558aeb2f54a1")
+	)
+	(gr_text "K"
+		(at 105 101.3 0)
+		(layer "F.SilkS")
+		(uuid "7f7a53b0-98f1-4fc8-b02d-8c84c5d14d31")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "GND"
+		(at 110 101.3 0)
+		(layer "F.SilkS")
+		(uuid "f652563b-49e5-4694-997d-bc40be74ca0e")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(gr_text "12V"
+		(at 104.869999 109.47 0)
+		(layer "B.SilkS")
+		(uuid "91da4db7-a20b-42d7-8c5c-232caaceceb8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "GND"
+		(at 104.869999 112.01 0)
+		(layer "B.SilkS")
+		(uuid "16ee7b5b-5401-4f81-9fee-e123a429c5a0")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "3V3"
+		(at 104.869999 114.55 0)
+		(layer "B.SilkS")
+		(uuid "d2fe4c5f-528e-4ce6-944d-04dac24a2af8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "TX"
+		(at 104.869999 117.09 0)
+		(layer "B.SilkS")
+		(uuid "6cc9b4c5-3e19-429a-b963-d1c2509ac608")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "RX"
+		(at 104.869999 119.63 0)
+		(layer "B.SilkS")
+		(uuid "df974fb2-99c0-4df4-b70c-fd5c49966240")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "KLINE"
+		(at 111.2 111.8 0)
+		(layer "B.SilkS")
+		(uuid "a0601f2c-eadd-4c36-a8bb-3d092546f724")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "749 v0.1"
+		(at 111.2 114 0)
+		(layer "B.SilkS")
+		(uuid "6221c502-86e1-4a60-86d0-83229e60f2b4")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
+	)
+	(gr_text "12/2026"
+		(at 111.2 116.2 0)
+		(layer "B.SilkS")
+		(uuid "3c15cacb-dfa3-4ead-b1ca-7e8109bb9d8d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+			(justify mirror)
+		)
 	)
 	(segment
 		(start 106 118.33)

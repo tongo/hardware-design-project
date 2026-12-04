@@ -51,9 +51,9 @@ def main():
         p = pad.GetPosition()
         add_text(board, labels[pad.GetNumber()], pcbnew.ToMM(p.x) + 3.6, pcbnew.ToMM(p.y), pcbnew.B_SilkS)
     # Sotto: nome e versione
-    add_text(board, "KLINE 749", 110.6, 112.0, pcbnew.B_SilkS)
-    add_text(board, "v0.1", 110.6, 114.2, pcbnew.B_SilkS)
-    add_text(board, "12/2026", 110.6, 116.4, pcbnew.B_SilkS)
+    add_text(board, "KLINE", 111.2, 111.8, pcbnew.B_SilkS)
+    add_text(board, "749 v0.1", 111.2, 114.0, pcbnew.B_SilkS)
+    add_text(board, "12/2026", 111.2, 116.2, pcbnew.B_SilkS)
 
     pcbnew.SaveBoard(str(PCB), board)
     print("Serigrafia aggiornata")
