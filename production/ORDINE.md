@@ -17,14 +17,14 @@ Generato il 2026-12-04 14:58 da `tools/jlc_export.py`. Commit: `a8fc200`
 | Base material | FR-4 | |
 | Layers | 2 | |
 | Dimensions | 15.0 × 20.0 mm | dal bordo scheda; JLC le rilegge dal Gerber: devono coincidere |
-| PCB Qty | 5 | **da confermare** |
+| PCB Qty | 5 | scelta dell'utente (2026-12-04): minimo d'ordine |
 | Product type | Industrial/Consumer electronics | |
 | PCB thickness | 1.6 mm | |
 | PCB color | Green | economico, compatibile con Economic PCBA |
-| Surface finish | **da scegliere** | proposta: HASL lead-free (economico; ENIG se ci sono componenti a passo fine < 0,5 mm o BGA) |
+| Surface finish | **HASL lead-free** | scelta dell'utente; il passo più fine è 1,27 mm (U1), ENIG non serve |
 | Outer copper weight | 1 oz | |
 | Via covering | Tented | |
-| Mark on PCB | **da scegliere** | "Remove mark" costa di più; altrimenti JLC stampa un numero sulla serigrafia |
+| Mark on PCB | **Remove mark** se costa poco, altrimenti lasciare a JLC | scelta dell'utente: sulla scheda non c'è uno spazio dedicato, quindi senza "Remove mark" JLC stampa il numero dove vuole (magari sopra le scritte; non è un problema elettrico) |
 
 ## PCB Assembly
 
@@ -32,7 +32,7 @@ Generato il 2026-12-04 14:58 da `tools/jlc_export.py`. Commit: `a8fc200`
 |---|---|
 | PCBA type | Economic |
 | Assembly side | Top |
-| PCBA Qty | **da confermare** (≤ 5) |
+| PCBA Qty | **2** (minimo JLC; le altre 3 schede arrivano nude) |
 | Tooling holes | Added by JLCPCB |
 | Confirm parts placement | Yes |
 
@@ -45,7 +45,7 @@ Generato il 2026-12-04 14:58 da `tools/jlc_export.py`. Commit: `a8fc200`
 
 ## Controlli durante l'ordine
 
-- [ ] Pagina dei componenti: nessun componente mancante o sostituito, stock sufficiente (`tools/jlc_parts.py check-bom --qty 5`).
+- [ ] Pagina dei componenti: nessun componente mancante o sostituito, stock sufficiente (`tools/jlc_parts.py check-bom --qty 2`; stima Extended per 2 schede: ~6,5 USD).
 - [ ] Anteprima di posizionamento: pin 1 e polarità di: **D1, D2, U1**.
 - [ ] Costo degli Extended coerente con il report `build/reports/bom-check.md`.
 - [ ] Le dimensioni lette da JLC coincidono con 15.0 × 20.0 mm.
