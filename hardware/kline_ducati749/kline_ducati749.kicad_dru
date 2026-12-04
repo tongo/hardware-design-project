@@ -50,3 +50,15 @@
 (rule "Distanza tra serigrafie"
   (condition "A.Layer == '?.Silkscreen' && B.Layer == '?.Silkscreen'")
   (constraint silk_clearance (min 0.15mm)))
+
+# --- Regole specifiche di kline_ducati749 (2026-12-04, dopo la revisione indipendente del PCB) ---
+# Rame a 12 V (classe Power: VBAT, VPU, K, piu' GND e +3V3): almeno 0.25 mm da tutto il resto.
+# Serve perche' la regola generale "Isolamento minimo" (0.15 mm) qui sopra prevale sulla classe della net.
+(rule "Classe Power"
+  (condition "A.NetClass == 'Power' || B.NetClass == 'Power'")
+  (constraint clearance (min 0.25mm)))
+# Pin dell'ESP32 (TX, RX, 3V3) ad almeno 0.5 mm dal rame a 12 V: un ponte di stagno o la condensa
+# non devono poter portare 12 V su un GPIO.
+(rule "12V lontano dai pin ESP32"
+  (condition "(A.NetName == '/VBAT' || A.NetName == '/VPU' || A.NetName == '/K') && (B.NetName == '/KL_TX' || B.NetName == '/KL_RX' || B.NetName == '/+3V3')")
+  (constraint clearance (min 0.5mm)))

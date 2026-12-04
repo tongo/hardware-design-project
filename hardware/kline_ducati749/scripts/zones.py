@@ -21,6 +21,9 @@ THT_KEEP = 1.0      # spazio libero intorno ai pad saldati a mano
 EDGE = 0.8
 PITCH = 0.5         # passo della griglia dei punti candidati
 MIN_SPACING = 2.0   # distanza minima tra due via di cucitura
+# Via GND fisse: (102.8, 114.9) unisce il triangolo di massa sotto (tra la pista +3V3 sul lato sotto e il bordo,
+# vicino a J1 TX/RX) al rame sopra; senza, il riempimento lo cancella e TX/RX restano senza piano sotto.
+FIXED = [(102.8, 114.9)]
 
 
 def _seg_dist(px, py, ax, ay, bx, by):
@@ -75,6 +78,27 @@ def stitch(board, gnd):
         v.SetNet(gnd)
         board.Add(v)
         placed.append((x, y))
+
+    # Passata 0a: via fisse scelte a mano (verificate con DRC).
+    for x, y in FIXED:
+        if free(x, y, 0.8, boxes_min):
+            add(x, y)
+        else:
+            print(f"ATTENZIONE: via fissa ({x}, {y}) non libera: saltata")
+    # Passata 0b: una via GND entro 1 mm da ogni via di segnale (ritorno della corrente al cambio di lato,
+    # avviso EMC RP-001 di kicad-happy).
+    for t in list(board.GetTracks()):
+        if not isinstance(t, pcbnew.PCB_VIA) or t.GetNetCode() == gnd.GetNetCode():
+            continue
+        sx, sy = mm(t.GetPosition().x), mm(t.GetPosition().y)
+        cands = [(sx + d * math.cos(a), sy + d * math.sin(a)) for d in (0.9, 0.95, 1.0)
+                 for a in (math.radians(k * 15) for k in range(24))]
+        # free() scarta i punti troppo vicini alle piste e alla via stessa (sono in segs)
+        ok = [c for c in cands if free(c[0], c[1], 0.8, boxes_min)]
+        if ok:
+            add(*min(ok, key=lambda c: math.hypot(c[0] - sx, c[1] - sy)))
+        else:
+            print(f"ATTENZIONE: nessuno spazio per una via GND vicino alla via di segnale ({sx:.2f}, {sy:.2f})")
 
     y = y0
     while y <= y1:
@@ -132,6 +156,20 @@ def main():
     if "--stitch" in sys.argv:
         n = stitch(board, gnd)
         pcbnew.ZONE_FILLER(board).Fill(board.Zones())
+        # Passata 3: via rimaste fuori dal rame su un lato (pezzo tolto dal riempimento): inutili, il DRC le
+        # segnala come "via_dangling" / "unconnected". Si cancellano.
+        zones = [z for z in board.Zones() if z.GetNetCode() == gnd.GetNetCode()]
+        dangling = []
+        for v in [t for t in board.GetTracks() if isinstance(t, pcbnew.PCB_VIA) and t.GetNetCode() == gnd.GetNetCode()]:
+            p = v.GetPosition()
+            layers = {z.GetLayer() for z in zones if z.GetFilledPolysList(z.GetLayer()).Contains(p)}
+            if layers != {pcbnew.F_Cu, pcbnew.B_Cu}:
+                dangling.append(f"({pcbnew.ToMM(p.x):.1f}, {pcbnew.ToMM(p.y):.1f})")
+                board.Delete(v)
+        if dangling:
+            n -= len(dangling)
+            print("Via tolte (rame GND su un solo lato):", ", ".join(dangling))
+            pcbnew.ZONE_FILLER(board).Fill(board.Zones())
         pcbnew.SaveBoard(str(PCB), board)
         print(f"Via di cucitura GND: {n}")
         return
