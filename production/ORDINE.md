@@ -1,14 +1,14 @@
-# Ordine JLCPCB – prova
+# Ordine JLCPCB – kline_ducati749
 
-Generato il 2026-11-21 16:06 da `tools/jlc_export.py`. Commit: `nessuno`
+Generato il 2026-12-04 14:58 da `tools/jlc_export.py`. Commit: `a8fc200`
 
 ## File da caricare
 
 | File | Dove |
 |---|---|
-| `prova-gerber.zip` | Add gerber file |
-| `prova-bom.csv` | PCB Assembly → BOM |
-| `prova-cpl.csv` | PCB Assembly → CPL |
+| `kline_ducati749-gerber.zip` | Add gerber file |
+| `kline_ducati749-bom.csv` | PCB Assembly → BOM |
+| `kline_ducati749-cpl.csv` | PCB Assembly → CPL |
 
 ## PCB
 
@@ -16,7 +16,7 @@ Generato il 2026-11-21 16:06 da `tools/jlc_export.py`. Commit: `nessuno`
 |---|---|---|
 | Base material | FR-4 | |
 | Layers | 2 | |
-| Dimensions | 20.0 × 15.0 mm | dal bordo scheda; JLC le rilegge dal Gerber: devono coincidere |
+| Dimensions | 15.0 × 20.0 mm | dal bordo scheda; JLC le rilegge dal Gerber: devono coincidere |
 | PCB Qty | 5 | **da confermare** |
 | Product type | Industrial/Consumer electronics | |
 | PCB thickness | 1.6 mm | |
@@ -38,19 +38,42 @@ Generato il 2026-11-21 16:06 da `tools/jlc_export.py`. Commit: `nessuno`
 
 ## Componenti
 
-- Montati da JLC: 2 posizioni, 2 righe di BOM.
+- Montati da JLC: 9 posizioni, 5 righe di BOM.
 - Da saldare a mano (senza codice LCSC): J1
-- Non montati (DNP): nessuno
+- Non montati (DNP): J2
 - Rotazioni corrette automaticamente: nessuna
 
 ## Controlli durante l'ordine
 
 - [ ] Pagina dei componenti: nessun componente mancante o sostituito, stock sufficiente (`tools/jlc_parts.py check-bom --qty 5`).
-- [ ] Anteprima di posizionamento: pin 1 e polarità di: **D1**.
+- [ ] Anteprima di posizionamento: pin 1 e polarità di: **D1, D2, U1**.
 - [ ] Costo degli Extended coerente con il report `build/reports/bom-check.md`.
-- [ ] Le dimensioni lette da JLC coincidono con 20.0 × 15.0 mm.
+- [ ] Le dimensioni lette da JLC coincidono con 15.0 × 20.0 mm.
 
 Le regole e i prezzi di JLC cambiano: se qualcosa nel modulo non corrisponde a questa checklist, fermati e chiedi.
+
+## Come devono apparire nell'anteprima di posizionamento JLC
+
+Scheda vista dal lato componenti, con il morsetto (3 fori grandi) in alto, come in `kline_ducati749-top.png`:
+
+| Componente | Posizione corretta |
+|---|---|
+| **U1** (L9637D, SO-8) | in basso a destra; il **pallino del pin 1 in basso a sinistra** del chip (pin 1 = RX, verso C2/J1) |
+| **D1** (SMAJ18A, grande, sotto il pin "K") | la **banda del catodo a sinistra**, sotto il foro "K" |
+| **D2** (1N4148W, piccolo, sotto il pin "12V") | la **banda del catodo a sinistra**, verso D1; anodo a destra, sotto il foro "12V" |
+| R1–R4, C1, C2 | non hanno verso: basta che ogni componente stia sui suoi pad |
+
+Se un componente appare ruotato (pallino o banda dalla parte sbagliata), correggilo nell'anteprima con i tasti di rotazione,
+annota qui sotto di quanti gradi, e fermati a chiedere se non è chiaro.
+
+## Note specifiche di questa scheda
+
+- **Scheda molto piccola (15 × 20 mm).** Se per il montaggio JLC chiede un pannello o dei bordi di servizio (edge rails),
+  accetta la loro proposta e annota il costo; se il modulo chiede di scegliere tra opzioni che non capisci, fermati e chiedi.
+- **J2 (morsetto KF301-5.0-3P, C474882) è DNP:** JLC non lo monta e non lo spedisce. Se ne vuoi uno con l'ordine,
+  aggiungilo a parte al carrello LCSC.
+- **J1 (header 1×4)** non è nella distinta: lo saldi tu (faccia sotto, saldatura dal lato sopra, pad quadrato = GND).
+- Superficie consigliata: **HASL lead-free**. Il componente a passo più fine è U1 (1,27 mm): ENIG non serve.
 
 ## Registro dell'ordine
 
