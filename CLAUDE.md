@@ -86,8 +86,9 @@ Interfaccia K-line (ISO 9141 / KWP2000) tra la presa diagnostica di una Ducati 7
 - Logica alimentata a **3,3 V** dall'ESP32; livelli TX/RX a 3,3 V, collegamento diretto ai GPIO (senza traslatori di livello).
 - Transceiver: **ST L9637D** (VCC ammesso 3–7 V, datasheet rev 8 pag. 4).
 - La scheda fa da "tester": pull-up da ~510 Ω tra K e VBAT (datasheet pag. 8).
-- Connessioni: solo **fori per header 2,54 mm** (J1 1×5 verso il datalogger, J2 1×2 K/GND verso la moto). Gli header li
-  ha l'utente e li salda a mano: nessun connettore nella BOM JLC. Il morsetto verso la moto è montato sul datalogger.
+- Connessioni (componenti dell'utente, saldati a mano, nessun connettore nella BOM JLC):
+  - J1: fori per **header 1×5 passo 2,54 mm** verso il datalogger;
+  - J2: **morsetto a vite 2 poli KF301-5.0-2P, passo 5,0 mm** (rif. LCSC C474881) per K e GND della moto (modifica del 2026-12-04).
 - Produzione JLCPCB, solo parti JLC in Economic PCBA.
 - Ambiente: moto (vibrazioni, transitori, ESD sulla presa diagnostica, −20…+85 °C).
 

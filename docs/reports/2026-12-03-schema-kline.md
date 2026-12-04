@@ -5,6 +5,11 @@ Data: 2026-12-03 – Blocco: unico (transceiver K-line + protezione + connettori
 **Stato: APPROVATO dall'utente il 2026-12-03.** L'utente ha valutato e scartato l'alternativa a resistenza singola (510 Ω 2010, C3013309, Extended)
 e ha confermato il pull-up 4 × 2 kΩ 1206 Basic.
 
+**Modifica del 2026-12-04 (richiesta dell'utente):** J2 diventa un morsetto a vite KF301-5.0-2P (passo 5,0 mm, fori 1,4 mm,
+footprint importato da LCSC C474881) al posto dell'header 1×2. Il componente è dell'utente: è saldato a mano e non è nella BOM JLC.
+- Controlli ripetuti: ERC 0 errori / 0 warning; netlist invariata (J2.1 = K, J2.2 = GND); check-bom invariato.
+- Il morsetto è ora il punto della scheda esposto verso la moto: in fase PCB D1 va messo subito accanto a J2.
+
 Revisione dello schema dopo la revisione indipendente:
 - pull-up 4 × 2 kΩ (al posto di 2 × 1 kΩ);
 - TVS unidirezionale SMAJ18A (al posto di SMAJ18CA);
