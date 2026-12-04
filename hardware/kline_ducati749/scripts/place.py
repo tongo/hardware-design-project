@@ -40,10 +40,10 @@ TOP = {
     "D1": (104.5, 106.7, 0),      # TVS orizzontale: catodo (pad 1) sotto il pin K del morsetto, anodo verso GND
     "D2": (111.5, 106.7, 0),      # anti-ritorno: anodo (pad 2, VBAT) verso il pin 12V del morsetto, catodo (VPU) a sinistra
     # pull-up 2 x 2: riga alta pad 1 (VPU) in alto; riga bassa pad 1 (VPU) in basso -> i pad K si guardano
-    "R1": (104.4, 110.7, 270), "R2": (106.75, 110.7, 270),
-    "R3": (104.4, 115.4, 90), "R4": (106.75, 115.4, 90),
+    "R1": (104.4, 110.85, 270), "R2": (106.75, 110.85, 270),
+    "R3": (104.4, 115.55, 90), "R4": (106.75, 115.55, 90),
     "U1": (111.6, 112.9, 0),      # pin 5-8 (GND, K, VS, LI) in alto, pin 1-4 (RX, LO, VCC, TX) in basso
-    "C1": (112.0, 108.5, 0),      # disaccoppiamento VS (pin 7), tra D2 e U1
+    "C1": (112.0, 108.7, 0),      # disaccoppiamento VS (pin 7), tra D2 e U1
     "C2": (112.2, 117.4, 0),      # disaccoppiamento VCC (pin 3), sotto U1
 }
 
