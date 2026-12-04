@@ -74,7 +74,7 @@ kicad-happy in `$KICAD_HAPPY_DIR`, Freerouting in `$FREEROUTING_JAR`.
 
 ## Progetto corrente
 
-**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** schema v0.1 approvato il 2026-12-03 (modificato su richiesta il 2026-12-04: morsetto 3 poli, J1 a 4 pin); **PCB in corso** (15 × 20 mm, DRC pulito, verifiche e report da completare). Report: `docs/reports/2026-12-03-schema-kline.md`.
+**Nome:** `kline_ducati749` (cartella `hardware/kline_ducati749/`) – **Fase:** schema v0.1 approvato il 2026-12-03 (modificato su richiesta il 2026-12-04: morsetto 3 poli, J1 a 4 pin); **PCB verificato, in attesa di approvazione** (15 × 20 mm, piste a mano con `scripts/route_manual.py`, DRC 0 errori con regole 12 V del progetto, EMC 94/100, revisione indipendente fatta; aperto: misura del morsetto col calibro). Report: `docs/reports/2026-12-03-schema-kline.md`, `docs/reports/2026-12-04-pcb-kline.md`.
 
 Interfaccia K-line (ISO 9141 / KWP2000) tra la presa diagnostica di una Ducati 749 e un datalogger basato su ESP32.
 
@@ -86,9 +86,9 @@ Interfaccia K-line (ISO 9141 / KWP2000) tra la presa diagnostica di una Ducati 7
 - Logica alimentata a **3,3 V** dall'ESP32; livelli TX/RX a 3,3 V, collegamento diretto ai GPIO (senza traslatori di livello).
 - Transceiver: **ST L9637D** (VCC ammesso 3–7 V, datasheet rev 8 pag. 4).
 - La scheda fa da "tester": pull-up da ~510 Ω tra K e VBAT (datasheet pag. 8).
-- Connessioni (componenti dell'utente, saldati a mano, nessun connettore nella BOM JLC):
+- Connessioni (componenti dell'utente, saldati a mano, nessun connettore montato da JLC; J2 in distinta solo come DNP):
   - J1: fori per **header 1×4 passo 2,54 mm** verso il datalogger (1=GND, 2=3V3, 3=TX, 4=RX);
-  - J2: **morsetto a vite 3 poli KF301-5.0-3P, passo 5,0 mm** (rif. LCSC C474882): K e GND della moto + 12V dal datalogger
+  - J2: **morsetto a vite 3 poli KF301-5.0-3P, passo 5,0 mm** (LCSC C474882, in distinta come **DNP**: non montato da JLC, saldato a mano): K e GND della moto + 12V dal datalogger
     (già protetto da P6KE18CA + 1N5822), ordine da sinistra K – GND – 12V (modifica del 2026-12-04).
 - Meccanica PCB (concordata il 2026-12-04): scheda verticale 15 × 20 mm; J2 sulla faccia sotto, in alto, fili dal bordo superiore,
   a sbalzo oltre la millefori; J1 sulla faccia sotto, bordo sinistro; 0,5 mm tra plastica di J2 e plastica di J1; SMD solo sopra.
