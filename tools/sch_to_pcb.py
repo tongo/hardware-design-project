@@ -117,11 +117,14 @@ def main() -> int:
             newfp = load_fp(pcbnew, c["footprint"], prj)
             newfp.SetPosition(fp.GetPosition())
             newfp.SetOrientation(fp.GetOrientation())
+            # KiCad 10: Flip su un footprint non ancora aggiunto alla scheda manda in crash Python (segfault),
+            # quindi prima Add, poi Flip.
+            board.Add(newfp)
             if fp.IsFlipped():
                 newfp.Flip(newfp.GetPosition(), pcbnew.FLIP_DIRECTION_TOP_BOTTOM)
+            old_id = fp.GetFPIDAsString()   # da leggere PRIMA di Delete: dopo, fp non esiste più (segfault)
             board.Delete(fp)
-            board.Add(newfp)
-            replaced.append(f"{c['ref']} {fp.GetFPIDAsString()} -> {c['footprint']}")
+            replaced.append(f"{c['ref']} {old_id} -> {c['footprint']}")
             fp = newfp
         elif fp is None:
             fp = load_fp(pcbnew, c["footprint"], prj)
