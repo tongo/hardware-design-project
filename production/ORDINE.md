@@ -77,6 +77,7 @@ annota qui sotto di quanti gradi, e fermati a chiedere se non è chiaro.
 
 ## Registro dell'ordine
 
-- Data:
+- Data: 2026-12-04
 - Numero d'ordine:
-- Correzioni di rotazione fatte nell'anteprima (riportarle in `tools/jlc_rotations.csv`):
+- Opzioni finali: 5 PCB, 2 assemblate (Economic PCBA), HASL lead-free; circa 19 € (PCB + montaggio) + spedizione EuroPacket 9 €
+- Correzioni di rotazione fatte nell'anteprima (riportarle in `tools/jlc_rotations.csv`): nessuna. Anteprima di posizionamento controllata dall'utente: U1, D1 e D2 corretti
