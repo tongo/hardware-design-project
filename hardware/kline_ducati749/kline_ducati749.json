@@ -70,9 +70,9 @@
   },
   {
    "ref": "J1",
-   "lib": "Connector_Generic:Conn_01x05",
+   "lib": "Connector_Generic:Conn_01x04",
    "value": "DATALOGGER",
-   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical",
+   "footprint": "Connector_PinHeader_2.54mm:PinHeader_1x04_P2.54mm_Vertical",
    "at": [
     55.88,
     96.52
@@ -82,31 +82,31 @@
     "Note": "Header saldato a mano dall'utente (non montato da JLC)"
    },
    "pins": {
-    "1": "VBAT",
-    "2": "GND",
-    "3": "+3V3",
-    "4": "KL_TX",
-    "5": "KL_RX"
+    "1": "GND",
+    "2": "+3V3",
+    "3": "KL_TX",
+    "4": "KL_RX"
    }
   },
   {
    "ref": "J2",
-   "lib": "Connector:Screw_Terminal_01x02",
-   "value": "MOTO K-LINE",
-   "footprint": "kline:CONN-TH_P5.00_KF301-5.0-2P",
+   "lib": "Connector:Screw_Terminal_01x03",
+   "value": "MOTO K-LINE / 12V",
+   "footprint": "kline:CONN-TH_3P-P5.00_KF301-5.0-3P",
    "at": [
     226.06,
     101.6
    ],
    "rot": 0,
    "fields": {
-    "MPN": "KF301-5.0-2P",
+    "MPN": "KF301-5.0-3P",
     "Manufacturer": "Cixi Kefa",
-    "Note": "Morsetto a vite passo 5,0 mm dell'utente (rif. LCSC C474881): saldato a mano, non ordinato"
+    "Note": "Morsetto a vite 3 poli passo 5,0 mm dell'utente (rif. LCSC C474882): saldato a mano, non ordinato"
    },
    "pins": {
     "1": "K",
-    "2": "GND"
+    "2": "GND",
+    "3": "VBAT"
    }
   },
   {
@@ -256,7 +256,7 @@
    ]
   },
   {
-   "text": "J1 verso il datalogger: 1=VBAT (dopo 1N5822 e P6KE18CA del datalogger), 2=GND, 3=+3V3, 4=KL_TX (da TX UART ESP32), 5=KL_RX (a RX UART ESP32)",
+   "text": "J1 verso il datalogger: 1=GND, 2=+3V3, 3=KL_TX (da TX UART ESP32), 4=KL_RX (a RX UART ESP32)",
    "at": [
     101.6,
     149.86
@@ -284,10 +284,17 @@
    ]
   },
   {
-   "text": "D1: TVS unidirezionale, catodo su K, vicino a J2 (morsetto a vite KF301 passo 5,0 mm: 1=K, 2=GND moto). KL_TX su GPIO senza funzioni di boot (no GPIO0/2/5/12/15)",
+   "text": "D1: TVS unidirezionale, catodo su K, vicino a J2. J2 morsetto KF301-5.0-3P: 1=K moto, 2=GND, 3=12V dal datalogger (gia' protetto da P6KE18CA + 1N5822)",
    "at": [
     101.6,
     170.18
+   ]
+  },
+  {
+   "text": "KL_TX su GPIO senza funzioni di boot (no GPIO0/2/5/12/15)",
+   "at": [
+    101.6,
+    175.26
    ]
   }
  ]
