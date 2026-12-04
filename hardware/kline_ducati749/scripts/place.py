@@ -6,10 +6,10 @@ Rilanciabile: riposiziona tutto da zero. Con --clear-tracks cancella anche piste
 Regola: almeno 1 mm tra i pad SMD e i pad dei componenti a foro passante (si saldano a mano sul lato sopra).
 
 Geometria concordata con l'utente (2026-12-04), vista dall'alto (lato SMD), origine in alto a sinistra (100, 100):
-- scheda verticale 15 x 18.36 mm (morsetto largo 15 mm, a filo dei due bordi);
+- scheda verticale 15 x 20 mm (morsetto largo 15 mm, a filo dei due bordi);
 - J2 morsetto KF301-5.0-3P (K, GND, 12V da sinistra) sulla faccia SOTTO, in alto, ingresso fili verso il bordo superiore, plastica a filo del bordo
   (sporge oltre il bordo della millefori);
-- J1 header 1x4 (GND, 3V3, TX, RX) sulla faccia SOTTO, colonna sul bordo sinistro in basso, plastica a filo dei bordi sinistro e inferiore;
+- J1 header 1x4 (GND, 3V3, TX, RX) sulla faccia SOTTO, colonna sul bordo sinistro in basso, plastica a filo del bordo sinistro (sotto l ultimo pin restano ~1.6 mm di scheda);
 - 0.5 mm tra la plastica di J2 e la plastica di J1;
 - tutti gli SMD sul lato sopra (Economic PCBA monta un solo lato).
 """
@@ -32,7 +32,7 @@ HDR_HALF = 1.27                # header: mezza larghezza della plastica
 J1_X = X0 + HDR_HALF
 J1_Y1 = TB_PIN_Y + TB_BACK + GAP + HDR_HALF     # pin 1 di J1
 J1_PINS = 4
-H = (J1_Y1 + (J1_PINS - 1) * 2.54 + HDR_HALF) - Y0   # plastica di J1 a filo del bordo inferiore
+H = 20.0   # altezza arrotondata (utente, 2026-12-04): la scheda sporge ~1.6 mm sotto la plastica di J1
 
 # SMD sul lato sopra: (x, y, rotazione in gradi)
 TOP = {
@@ -41,10 +41,10 @@ TOP = {
     "D2": (111.5, 106.7, 0),      # anti-ritorno: anodo (pad 2, VBAT) verso il pin 12V del morsetto, catodo (VPU) a sinistra
     # pull-up 2 x 2: riga alta pad 1 (VPU) in alto; riga bassa pad 1 (VPU) in basso -> i pad K si guardano
     "R1": (104.4, 110.85, 270), "R2": (106.75, 110.85, 270),
-    "R3": (104.4, 115.55, 90), "R4": (106.75, 115.55, 90),
-    "U1": (111.6, 112.9, 0),      # pin 5-8 (GND, K, VS, LI) in alto, pin 1-4 (RX, LO, VCC, TX) in basso
+    "R3": (104.4, 116.3, 90), "R4": (106.75, 116.3, 90),
+    "U1": (111.6, 113.4, 0),      # pin 5-8 (GND, K, VS, LI) in alto, pin 1-4 (RX, LO, VCC, TX) in basso
     "C1": (112.0, 108.7, 0),      # disaccoppiamento VS (pin 7), tra D2 e U1
-    "C2": (112.2, 117.4, 0),      # disaccoppiamento VCC (pin 3), sotto U1
+    "C2": (112.2, 118.3, 0),      # disaccoppiamento VCC (pin 3), sotto U1
 }
 
 
