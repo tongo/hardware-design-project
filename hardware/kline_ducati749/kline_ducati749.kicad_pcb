@@ -2269,7 +2269,7 @@
 				)
 			)
 		)
-		(property "Note" "Morsetto a vite 3 poli passo 5,0 mm dell'utente (rif. LCSC C474882): saldato a mano, non ordinato"
+		(property "Note" "Morsetto a vite 3 poli passo 5,0 mm: in distinta con codice LCSC ma NON montato da JLC (DNP), si salda a mano sulla faccia sotto"
 			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
@@ -2281,10 +2281,21 @@
 				)
 			)
 		)
+		(property "LCSC" "C474882"
+			(at 0 0 0)
+			(layer "B.SilkS")
+			(hide yes)
+			(uuid "9a97698d-7510-4fd5-b65d-3736a7bca3e8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
 		(path "/0bbd1f99-b1e3-5604-89bc-6662034c2eb8")
 		(sheetname "/")
 		(sheetfile "kline_ducati749.kicad_sch")
-		(attr through_hole)
+		(attr through_hole dnp)
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_line
 			(start -7.5 -3.7)

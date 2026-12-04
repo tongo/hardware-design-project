@@ -98,10 +98,12 @@
     101.6
    ],
    "rot": 0,
+   "dnp": true,
    "fields": {
+    "LCSC": "C474882",
     "MPN": "KF301-5.0-3P",
     "Manufacturer": "Cixi Kefa",
-    "Note": "Morsetto a vite 3 poli passo 5,0 mm dell'utente (rif. LCSC C474882): saldato a mano, non ordinato"
+    "Note": "Morsetto a vite 3 poli passo 5,0 mm: in distinta con codice LCSC ma NON montato da JLC (DNP), si salda a mano sulla faccia sotto"
    },
    "pins": {
     "1": "K",

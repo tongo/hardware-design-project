@@ -2414,7 +2414,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "0bbd1f99-b1e3-5604-89bc-6662034c2eb8")
 		(property "Reference" "J2"
 			(at 228.6 96.52 0)
@@ -2474,6 +2474,18 @@
 				(justify left)
 			)
 		)
+		(property "LCSC" "C474882"
+			(at 226.06 101.6 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
 		(property "MPN" "KF301-5.0-3P"
 			(at 226.06 101.6 0)
 			(hide yes)
@@ -2498,7 +2510,7 @@
 				(justify left)
 			)
 		)
-		(property "Note" "Morsetto a vite 3 poli passo 5,0 mm dell'utente (rif. LCSC C474882): saldato a mano, non ordinato"
+		(property "Note" "Morsetto a vite 3 poli passo 5,0 mm: in distinta con codice LCSC ma NON montato da JLC (DNP), si salda a mano sulla faccia sotto"
 			(at 226.06 101.6 0)
 			(hide yes)
 			(show_name no)
