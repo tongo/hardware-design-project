@@ -21,7 +21,7 @@ Generato il 2026-12-04 14:58 da `tools/jlc_export.py`. Commit: `a8fc200`
 | Product type | Industrial/Consumer electronics | |
 | PCB thickness | 1.6 mm | |
 | PCB color | Green | economico, compatibile con Economic PCBA |
-| Surface finish | **HASL lead-free** | scelta dell'utente; il passo più fine è 1,27 mm (U1), ENIG non serve |
+| Surface finish | **HASL lead-free** | scelta dell'utente; il passo più fine è 1,27 mm (U1), ENIG non serve. Attenzione: altre finiture fanno passare il montaggio a Standard PCBA (2026-12-04: 43 € invece di circa 19 € per l'ordine completo) |
 | Outer copper weight | 1 oz | |
 | Via covering | Tented | |
 | Mark on PCB | **Remove mark** se costa poco, altrimenti lasciare a JLC | scelta dell'utente: sulla scheda non c'è uno spazio dedicato, quindi senza "Remove mark" JLC stampa il numero dove vuole (magari sopra le scritte; non è un problema elettrico) |
